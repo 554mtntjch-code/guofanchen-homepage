@@ -1,95 +1,837 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>郭梵辰 · Guo Fanchen</title>
-<meta name="description" content="郭梵辰的个人主页：数学、跑步与正在做的项目。">
-<style>
-  :root { color-scheme: light dark; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 0 20px 64px;
-    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    line-height: 1.75; color: #1c2430; background: #f7f8fa;
-  }
-  @media (prefers-color-scheme: dark) {
-    body { color: #e6e9ee; background: #12161d; }
-    .card { background: #1a2029 !important; border-color: #2a3342 !important; }
-    .tag { background: #232c3a !important; }
-    .links a { background: #1a2029 !important; border-color: #2a3342 !important; }
-  }
-  main { max-width: 680px; margin: 0 auto; }
-  .hero { margin: 0 -20px 36px; }
-  .hero video { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; background: #000; }
-  .head { display: flex; align-items: center; gap: 18px; margin-bottom: 8px; }
-  .head img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 2px solid #f0883e; }
-  h1 { font-size: 32px; margin: 0; letter-spacing: .02em; }
-  .sub { color: #7a8494; margin: 2px 0 0; }
-  .tagline { color: #f0883e; font-size: 16px; margin: 18px 0 0; }
-  h2 { font-size: 18px; margin: 36px 0 12px; }
-  p { margin: 0 0 12px; }
-  .card {
-    background: #fff; border: 1px solid #e3e7ee; border-radius: 14px;
-    padding: 18px 20px; margin-bottom: 14px;
-  }
-  .card h3 { margin: 0 0 6px; font-size: 16px; }
-  .card p { margin: 0; color: inherit; opacity: .85; }
-  .card a { color: #2f6fd0; text-decoration: none; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .tag { background: #eef1f6; border-radius: 999px; padding: 3px 12px; font-size: 13px; }
-  .links { display: flex; gap: 10px; flex-wrap: wrap; }
-  .links a { background: #fff; border: 1px solid #e3e7ee; border-radius: 999px; padding: 7px 16px; color: inherit; text-decoration: none; font-size: 14px; }
-  footer { margin-top: 48px; color: #7a8494; font-size: 13px; }
-</style>
-</head>
-<body>
-<main>
-  <div class="hero">
-    <video src="hero.mp4" autoplay muted loop playsinline poster=""></video>
-  </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>星尘跑道</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --ink: #eef0ff;
+        --ink-dim: rgba(214, 220, 255, 0.62);
+        --ink-faint: rgba(190, 198, 240, 0.42);
+        --accent: #ffa14f;
+        --accent-soft: rgba(255, 161, 79, 0.16);
+        --glass: rgba(13, 16, 38, 0.55);
+        --glass-line: rgba(160, 170, 255, 0.18);
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        overflow: hidden;
+        background:
+          radial-gradient(120% 90% at 78% -10%, rgba(88, 60, 160, 0.34) 0%, rgba(88, 60, 160, 0) 55%),
+          radial-gradient(90% 70% at 12% 108%, rgba(30, 64, 140, 0.30) 0%, rgba(30, 64, 140, 0) 55%),
+          radial-gradient(60% 45% at 88% 88%, rgba(255, 138, 61, 0.07) 0%, rgba(255, 138, 61, 0) 60%),
+          linear-gradient(168deg, #070818 0%, #0a0d2a 46%, #120b2e 78%, #080716 100%);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      #scene {
+        position: fixed;
+        inset: 0;
+        display: block;
+        touch-action: none;
+        cursor: crosshair;
+      }
 
-  <div class="head">
-    <img src="avatar.png" alt="郭梵辰">
-    <div>
-      <h1>郭梵辰</h1>
-      <p class="sub">Guo Fanchen · 重庆文理学院 · 数学与应用数学（中外合作办学）</p>
+      /* ---------- 顶部标题 ---------- */
+      .masthead {
+        position: fixed;
+        top: max(22px, env(safe-area-inset-top, 0px));
+        left: 28px;
+        z-index: 5;
+        pointer-events: none;
+        user-select: none;
+      }
+      .masthead h1 {
+        margin: 0;
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-weight: 900;
+        font-size: clamp(30px, 4.6vw, 46px);
+        letter-spacing: 0.22em;
+        line-height: 1.15;
+        background: linear-gradient(100deg, #ffffff 20%, #c9d2ff 55%, #ffb37a 105%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        text-shadow: none;
+        filter: drop-shadow(0 2px 18px rgba(120, 130, 255, 0.25));
+      }
+      .masthead .tagline {
+        margin: 8px 0 0 3px;
+        font-size: clamp(12px, 1.6vw, 14px);
+        font-weight: 300;
+        letter-spacing: 0.52em;
+        color: var(--ink-dim);
+      }
+      .masthead .tagline .dot { color: var(--accent); letter-spacing: 0; margin-right: 0.52em; }
+
+      /* ---------- 右上角信息 ---------- */
+      .meta {
+        position: fixed;
+        top: max(26px, env(safe-area-inset-top, 0px));
+        right: 28px;
+        z-index: 5;
+        text-align: right;
+        pointer-events: none;
+        user-select: none;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        color: var(--ink-faint);
+        line-height: 1.9;
+        font-variant-numeric: tabular-nums;
+      }
+      .meta b { color: var(--ink-dim); font-weight: 500; }
+
+      /* ---------- 中央文案 ---------- */
+      .caption {
+        position: fixed;
+        left: 0; right: 0;
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 108px);
+        z-index: 5;
+        text-align: center;
+        pointer-events: none;
+        user-select: none;
+        padding: 0 20px;
+      }
+      .caption::before {
+        content: "";
+        position: absolute;
+        left: 50%; top: 50%;
+        width: min(560px, 92vw); height: 170px;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(50% 50% at 50% 50%, rgba(4, 5, 16, 0.6) 0%, rgba(4, 5, 16, 0) 68%);
+        z-index: -1;
+      }
+      .caption .shape-name {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-weight: 600;
+        font-size: clamp(19px, 2.6vw, 25px);
+        letter-spacing: 0.34em;
+        text-indent: 0.34em;
+        color: #fff;
+        text-shadow: 0 2px 22px rgba(140, 150, 255, 0.45);
+      }
+      .caption .shape-line {
+        margin-top: 7px;
+        font-size: clamp(12px, 1.7vw, 13.5px);
+        font-weight: 300;
+        letter-spacing: 0.3em;
+        text-indent: 0.3em;
+        color: var(--ink-dim);
+      }
+      .caption.swap .shape-name, .caption.swap .shape-line { animation: capIn 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+      .caption.swap .shape-line { animation-delay: 0.08s; }
+      @keyframes capIn {
+        from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+        to { opacity: 1; transform: translateY(0); filter: blur(0); }
+      }
+
+      /* ---------- 底部控制台 ---------- */
+      .dock {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 22px);
+        z-index: 6;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        max-width: calc(100vw - 24px);
+        padding: 7px;
+        background: var(--glass);
+        border: 1px solid var(--glass-line);
+        border-radius: 999px;
+        backdrop-filter: blur(16px) saturate(1.3);
+        -webkit-backdrop-filter: blur(16px) saturate(1.3);
+        box-shadow: 0 18px 50px rgba(0, 0, 10, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+      .dock .sep { width: 1px; align-self: stretch; margin: 5px 3px; background: var(--glass-line); flex: none; }
+      .dock button {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--ink-dim);
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        min-height: 40px;
+        min-width: 44px;
+        padding: 8px 13px;
+        border-radius: 999px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: color 0.25s ease, background 0.25s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .dock button:hover { color: #fff; }
+      .dock button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .dock button.active {
+        color: #ffd9ae;
+        background: var(--accent-soft);
+        box-shadow: inset 0 0 0 1px rgba(255, 161, 79, 0.35);
+      }
+      .dock button.sym { font-family: Georgia, "Times New Roman", serif; font-size: 17px; letter-spacing: 0; }
+      .dock .tour { display: flex; align-items: center; gap: 8px; color: var(--ink-dim); font-size: 13px; padding: 8px 12px 8px 14px; }
+      .dock .tour .pill {
+        position: relative;
+        width: 38px; height: 22px;
+        border-radius: 999px;
+        background: rgba(160, 170, 255, 0.18);
+        transition: background 0.25s ease;
+        flex: none;
+      }
+      .dock .tour .pill::after {
+        content: "";
+        position: absolute;
+        top: 3px; left: 3px;
+        width: 16px; height: 16px;
+        border-radius: 50%;
+        background: #cfd6ff;
+        transition: transform 0.25s ease, background 0.25s ease;
+      }
+      .dock .tour[aria-pressed="true"] { color: #ffd9ae; }
+      .dock .tour[aria-pressed="true"] .pill { background: rgba(255, 161, 79, 0.55); }
+      .dock .tour[aria-pressed="true"] .pill::after { transform: translateX(16px); background: #fff3e2; }
+
+      /* ---------- 左下角提示 ---------- */
+      .hint {
+        position: fixed;
+        left: 28px;
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 26px);
+        z-index: 5;
+        font-size: 11px;
+        letter-spacing: 0.22em;
+        color: var(--ink-faint);
+        pointer-events: none;
+        user-select: none;
+        line-height: 2;
+      }
+      .hint span { display: block; }
+
+      .fallback {
+        position: fixed; inset: 0; z-index: 9;
+        display: none;
+        align-items: center; justify-content: center;
+        text-align: center; padding: 24px;
+        color: var(--ink-dim); font-size: 15px; line-height: 2; letter-spacing: 0.1em;
+      }
+
+      @media (max-width: 720px) {
+        .masthead { left: 18px; top: max(16px, env(safe-area-inset-top, 0px)); }
+        .meta { display: none; }
+        .hint { display: none; }
+        .caption { bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 252px); }
+        .dock {
+          flex-wrap: wrap;
+          justify-content: center;
+          border-radius: 26px;
+          row-gap: 2px;
+          bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 14px);
+          padding: 8px 10px;
+        }
+        .dock .sep { display: none; }
+        .dock button { min-height: 38px; padding: 7px 12px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .caption.swap .shape-name, .caption.swap .shape-line { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="scene" aria-label="星尘粒子画布：移动手指或鼠标牵引星尘，点按任意处引发星尘涟漪"></canvas>
+
+    <header class="masthead">
+      <h1>星尘跑道</h1>
+      <p class="tagline"><span class="dot">●</span>跑向星辰大海</p>
+    </header>
+
+    <div class="meta" aria-hidden="true">
+      <div><b id="metaCount">—</b> 颗星尘</div>
+      <div>WEBGL · 粒子变形</div>
     </div>
-  </div>
-  <p class="tagline">知数穷理 · 永不止步</p>
 
-  <p style="margin-top:16px">大一在读（CUAS-UNCW Joint Bachelor Degree Program '26）。白天学数学，清晨跑步，空闲时间折腾 AI 工具和独立游戏。这个页面记录我正在做的事。</p>
+    <div class="caption" id="caption" aria-live="polite">
+      <div class="shape-name" id="shapeName">银河旋臂</div>
+      <div class="shape-line" id="shapeLine">星尘成河，每一步都踏着光走</div>
+    </div>
 
-  <h2>跑步</h2>
-  <div class="card">
-    <h3>48 周中长跑训练手册</h3>
-    <p>自己维护的训练手册：48 周渐进跑量计划、配速表和力量安排，按 COROS 记录自动打卡。远期目标是大学四年里健康地冲全国大学生锦标赛 5000m / 10000m 纪录线——先做到连续无大伤。</p>
-    <div class="tags"><span class="tag">5000m</span><span class="tag">10000m</span><span class="tag">晨跑 06:30</span></div>
-    <p style="margin-top:10px"><a href="https://554mtntjch-code.github.io/runbook/">打开训练手册 →</a></p>
-  </div>
+    <nav class="dock" id="dock" aria-label="形态切换">
+      <button type="button" data-shape="0" class="active">银河</button>
+      <button type="button" data-shape="1">跑道</button>
+      <button type="button" data-shape="2" class="sym">π</button>
+      <button type="button" data-shape="3" class="sym">∞</button>
+      <button type="button" data-shape="4" class="sym">∫</button>
+      <button type="button" data-shape="5">星球</button>
+      <button type="button" data-shape="6">心形</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" class="tour" id="tourBtn" aria-pressed="true">自动巡游<span class="pill" aria-hidden="true"></span></button>
+    </nav>
 
-  <h2>项目</h2>
-  <div class="card">
-    <h3>《数理之光》</h3>
-    <p>为数学与应用数学（中外合作办学）专业制作的代表歌曲与 MV，词曲与画面均由我主导完成。</p>
-  </div>
-  <div class="card">
-    <h3>零成本 AI 生存指南</h3>
-    <p>在小红书持续更新的大学生免费 AI 资源教程：免费算力、免费大模型 API、学生权益，每天一篇。</p>
-  </div>
-  <div class="card">
-    <h3>《废土余生》</h3>
-    <p>正在开发的低多边形 3D 末日生存独立游戏（Godot 4）：白天搜刮合成建造，夜晚守尸潮，活过 30 天修好信号塔。</p>
-  </div>
+    <div class="hint" aria-hidden="true">
+      <span>移动鼠标 — 牵引星尘</span>
+      <span>点击画布 — 星尘涟漪</span>
+      <span>滚轮 — 拉近 / 拉远</span>
+    </div>
 
-  <h2>链接</h2>
-  <div class="links">
-    <a href="https://github.com/554mtntjch-code">GitHub</a>
-    <a href="https://x.com/yedabinbinah">X / Twitter</a>
-    <a href="https://554mtntjch-code.github.io/runbook/">跑步手册</a>
-  </div>
+    <div class="fallback" id="fallback">
+      <p>星尘没能升起：浏览器未启用 WebGL，<br />或粒子引擎加载失败。换个浏览器或网络试试。</p>
+    </div>
 
-  <footer>guofanchen.cv · 本页不收集任何访客信息</footer>
-</main>
-</body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+    <script>
+    (function () {
+      "use strict";
+      if (!window.THREE) {
+        document.getElementById("fallback").style.display = "flex";
+        return;
+      }
+
+      /* ================= 基础设置 ================= */
+      var canvas = document.getElementById("scene");
+      var renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, alpha: true, powerPreference: "high-performance" });
+      } catch (e) {
+        document.getElementById("fallback").style.display = "flex";
+        return;
+      }
+
+      var isCoarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      var smallScreen = Math.min(window.innerWidth, window.innerHeight) < 620;
+      var cores = navigator.hardwareConcurrency || 4;
+
+      /* 粒子数按设备自适应 */
+      var N;
+      if (isCoarse || smallScreen) N = cores >= 6 ? 20000 : 15000;
+      else N = cores >= 8 ? 48000 : 36000;
+
+      var PR = Math.min(window.devicePixelRatio || 1, isCoarse ? 1.8 : 2);
+      renderer.setPixelRatio(PR);
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setClearColor(0x000000, 0);
+
+      var scene = new THREE.Scene();
+      var camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 400);
+      camera.position.set(0, 1.4, 27);
+
+      document.getElementById("metaCount").textContent = N.toLocaleString("en-US");
+
+      /* ================= 工具函数 ================= */
+      function rand(a, b) { return a + Math.random() * (b - a); }
+      function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; }
+      function mixc(c1, c2, t) {
+        return [c1[0] + (c2[0] - c1[0]) * t, c1[1] + (c2[1] - c1[1]) * t, c1[2] + (c2[2] - c1[2]) * t];
+      }
+      function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+      /* ================= 形态生成 ================= */
+      /* 每个形态返回 { pos: Float32Array, col: Float32Array } */
+
+      function shapeGalaxy() {
+        var pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+        var warm = [1.0, 0.78, 0.5], mid = [0.72, 0.62, 1.0], edge = [0.38, 0.55, 1.0], white = [0.95, 0.97, 1.0];
+        for (var i = 0; i < N; i++) {
+          var arm = i % 3;
+          var r = Math.pow(Math.random(), 1.55) * 11.5;
+          var ang = arm * (Math.PI * 2 / 3) + r * 0.52 + gauss() * (0.55 * (1 - r / 14) + 0.06);
+          var thick = 0.5 * (1 - r / 13) + 0.05;
+          pos[i * 3] = Math.cos(ang) * r + gauss() * 0.3;
+          pos[i * 3 + 1] = Math.sin(ang) * r * 0.92 + gauss() * 0.3;
+          pos[i * 3 + 2] = gauss() * thick * 1.6;
+          var t = Math.min(r / 11.5, 1);
+          var c = t < 0.45 ? mixc(warm, mid, t / 0.45) : mixc(mid, edge, (t - 0.45) / 0.55);
+          if (Math.random() < 0.12) c = mixc(c, white, 0.7);
+          var b = rand(0.75, 1.1);
+          col[i * 3] = c[0] * b; col[i * 3 + 1] = c[1] * b; col[i * 3 + 2] = c[2] * b;
+        }
+        return { pos: pos, col: col };
+      }
+
+      function stadiumPoint2(a, R, t) {
+        var straight = 2 * a, arc = Math.PI * R, total = 2 * straight + 2 * arc;
+        var d = ((t % 1) + 1) % 1 * total;
+        if (d < straight) return [-a + d, R];                    // 上直道 左→右
+        d -= straight;
+        if (d < arc) { var s = d / R; return [a + Math.sin(s) * R, Math.cos(s) * R]; }  // 右半圆
+        d -= arc;
+        if (d < straight) return [a - d, -R];                    // 下直道 右→左
+        d -= straight;
+        var s2 = d / R; return [-a - Math.sin(s2) * R, -Math.cos(s2) * R];             // 左半圆
+      }
+
+      function shapeTrack() {
+        var pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+        var lanes = 9, a = 6.4, R0 = 3.1, laneW = 0.46;
+        var cIn = [1.0, 0.55, 0.22], cOut = [1.0, 0.78, 0.38], cLine = [1.0, 0.93, 0.8];
+        for (var i = 0; i < N; i++) {
+          var lane = Math.floor(Math.random() * lanes);
+          var onLine = Math.random() < 0.16;
+          var R = R0 + lane * laneW + (onLine ? 0 : rand(0.1, laneW - 0.1));
+          var p = stadiumPoint2(a, R, Math.random());
+          pos[i * 3] = p[0] + gauss() * 0.05;
+          pos[i * 3 + 1] = p[1] + gauss() * 0.05;
+          pos[i * 3 + 2] = gauss() * 0.1;
+          var c = onLine ? cLine : mixc(cIn, cOut, lane / (lanes - 1));
+          var b = rand(0.8, 1.12);
+          col[i * 3] = c[0] * b; col[i * 3 + 1] = c[1] * b; col[i * 3 + 2] = c[2] * b;
+        }
+        return { pos: pos, col: col };
+      }
+
+      function shapeGlyph(ch, colorA, colorB) {
+        var S = 560;
+        var cv = document.createElement("canvas");
+        cv.width = S; cv.height = S;
+        var ctx = cv.getContext("2d");
+        ctx.fillStyle = "#000"; ctx.fillRect(0, 0, S, S);
+        ctx.fillStyle = "#fff";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.font = "600 " + Math.round(S * 0.78) + "px Georgia, 'Times New Roman', serif";
+        ctx.fillText(ch, S / 2, S / 2 + S * 0.03);
+        var data = ctx.getImageData(0, 0, S, S).data;
+        var pts = [];
+        for (var y = 0; y < S; y += 2) {
+          for (var x = 0; x < S; x += 2) {
+            if (data[(y * S + x) * 4] > 110) pts.push(x, y);
+          }
+        }
+        var pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+        var scale = 15.5 / S, count = pts.length / 2;
+        for (var i = 0; i < N; i++) {
+          var k = Math.floor(Math.random() * count) * 2;
+          pos[i * 3] = (pts[k] - S / 2) * scale + gauss() * 0.05;
+          pos[i * 3 + 1] = -(pts[k + 1] - S / 2) * scale + gauss() * 0.05;
+          pos[i * 3 + 2] = gauss() * 0.22;
+          var c = mixc(colorA, colorB, Math.random());
+          var b = rand(0.8, 1.15);
+          col[i * 3] = c[0] * b; col[i * 3 + 1] = c[1] * b; col[i * 3 + 2] = c[2] * b;
+        }
+        return { pos: pos, col: col };
+      }
+
+      function shapePlanet() {
+        var pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+        var deep = [0.3, 0.48, 1.0], lite = [0.62, 0.83, 1.0], ringC = [1.0, 0.62, 0.3], ringC2 = [1.0, 0.8, 0.5];
+        var R = 6.1, golden = Math.PI * (3 - Math.sqrt(5));
+        var cosX = Math.cos(1.05), sinX = Math.sin(1.05), cosZ = Math.cos(0.35), sinZ = Math.sin(0.35);
+        for (var i = 0; i < N; i++) {
+          if (Math.random() < 0.76) {
+            var yy = 1 - (i / (N - 1)) * 2;
+            var rad = Math.sqrt(Math.max(0, 1 - yy * yy));
+            var th = golden * i;
+            var rr = R * (1 + gauss() * 0.012);
+            pos[i * 3] = Math.cos(th) * rad * rr;
+            pos[i * 3 + 1] = yy * rr;
+            pos[i * 3 + 2] = Math.sin(th) * rad * rr;
+            var c = mixc(deep, lite, (yy + 1) / 2);
+            if (Math.random() < 0.05) c = mixc(c, [1, 0.75, 0.45], 0.65);
+            var b = rand(0.8, 1.1);
+            col[i * 3] = c[0] * b; col[i * 3 + 1] = c[1] * b; col[i * 3 + 2] = c[2] * b;
+          } else {
+            var ang = Math.random() * Math.PI * 2;
+            var rIn = rand(8.3, 10.6);
+            var lx = Math.cos(ang) * rIn, ly = gauss() * 0.07, lz = Math.sin(ang) * rIn;
+            var y1 = ly * cosX - lz * sinX, z1 = ly * sinX + lz * cosX;
+            pos[i * 3] = lx * cosZ - y1 * sinZ;
+            pos[i * 3 + 1] = lx * sinZ + y1 * cosZ;
+            pos[i * 3 + 2] = z1;
+            var c2 = mixc(ringC, ringC2, Math.random());
+            var b2 = rand(0.75, 1.1);
+            col[i * 3] = c2[0] * b2; col[i * 3 + 1] = c2[1] * b2; col[i * 3 + 2] = c2[2] * b2;
+          }
+        }
+        return { pos: pos, col: col };
+      }
+
+      function shapeHeart() {
+        var pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+        var rose = [1.0, 0.4, 0.52], peach = [1.0, 0.62, 0.34], deep = [0.85, 0.3, 0.55];
+        for (var i = 0; i < N; i++) {
+          var t = Math.random() * Math.PI * 2;
+          var s = Math.pow(Math.random(), 0.42);
+          var cx = 16 * Math.pow(Math.sin(t), 3);
+          var cy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+          pos[i * 3] = cx * 0.42 * s;
+          pos[i * 3 + 1] = cy * 0.42 * s - 0.9 * (0.35 + 0.65 * s);
+          pos[i * 3 + 2] = gauss() * 1.15 * (1 - s * 0.45);
+          var c = mixc(rose, peach, Math.max(0, Math.min(1, (pos[i * 3 + 1] + 6) / 12)));
+          if (s < 0.4) c = mixc(c, deep, 0.35);
+          var b = rand(0.8, 1.12);
+          col[i * 3] = c[0] * b; col[i * 3 + 1] = c[1] * b; col[i * 3 + 2] = c[2] * b;
+        }
+        return { pos: pos, col: col };
+      }
+
+      var SHAPES = [
+        { name: "银河旋臂", line: "星尘成河，每一步都踏着光走", make: shapeGalaxy },
+        { name: "星尘跑道", line: "一圈 400 米，脚步是最诚实的计数", make: shapeTrack },
+        { name: "圆周率 π", line: "3.1415926535… 无尽，而我不停", make: function () { return shapeGlyph("π", [0.42, 0.78, 1.0], [0.62, 0.6, 1.0]); } },
+        { name: "无穷 ∞", line: "没有终点，只有下一圈", make: function () { return shapeGlyph("∞", [0.68, 0.55, 1.0], [0.95, 0.6, 0.95]); } },
+        { name: "积分 ∫", line: "把每一公里，积分成远方", make: function () { return shapeGlyph("∫", [0.4, 0.98, 0.85], [0.5, 0.8, 1.0]); } },
+        { name: "星球与环", line: "绕着自己的轨道，一圈又一圈", make: shapePlanet },
+        { name: "心跳", line: "心跳的节奏，就是最好的配速", make: shapeHeart }
+      ];
+      var shapeData = SHAPES.map(function (s) { return s.make(); });
+
+      /* ================= 粒子系统 ================= */
+      var geo = new THREE.BufferGeometry();
+      var randDir = new Float32Array(N * 3);
+      var aScale = new Float32Array(N);
+      var aPhase = new Float32Array(N);
+      for (var i = 0; i < N; i++) {
+        var v = new THREE.Vector3().randomDirection();
+        randDir[i * 3] = v.x; randDir[i * 3 + 1] = v.y; randDir[i * 3 + 2] = v.z;
+        aScale[i] = rand(0.55, 1.5);
+        aPhase[i] = Math.random() * Math.PI * 2;
+      }
+      geo.setAttribute("position", new THREE.BufferAttribute(shapeData[0].pos, 3));
+      geo.setAttribute("color", new THREE.BufferAttribute(shapeData[0].col, 3));
+      geo.setAttribute("aTarget", new THREE.BufferAttribute(shapeData[0].pos, 3));
+      geo.setAttribute("aColB", new THREE.BufferAttribute(shapeData[0].col, 3));
+      geo.setAttribute("aRandDir", new THREE.BufferAttribute(randDir, 3));
+      geo.setAttribute("aScale", new THREE.BufferAttribute(aScale, 1));
+      geo.setAttribute("aPhase", new THREE.BufferAttribute(aPhase, 1));
+
+      var uniforms = {
+        uTime: { value: 0 },
+        uMorph: { value: 0 },
+        uPR: { value: PR },
+        uMouse: { value: new THREE.Vector3(0, 0, 999) },
+        uMouseOn: { value: 0 },
+        uBurst: { value: new THREE.Vector4(0, 0, 0, -10) }
+      };
+
+      var mat = new THREE.ShaderMaterial({
+        uniforms: uniforms,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        vertexShader: [
+          "attribute vec3 aTarget;",
+          "attribute vec3 aColB;",
+          "attribute vec3 aRandDir;",
+          "attribute float aScale;",
+          "attribute float aPhase;",
+          "uniform float uTime;",
+          "uniform float uMorph;",
+          "uniform float uPR;",
+          "uniform vec3 uMouse;",
+          "uniform float uMouseOn;",
+          "uniform vec4 uBurst;",
+          "varying vec3 vColor;",
+          "varying float vTw;",
+          "void main() {",
+          "  vec3 pos = mix(position, aTarget, uMorph);",
+          "  vColor = mix(color, aColB, uMorph);",
+          "  float swell = sin(uMorph * 3.14159);",
+          "  pos += aRandDir * swell * (1.1 + aScale * 0.7);",
+          "  pos += vec3(sin(uTime * 0.6 + aPhase), cos(uTime * 0.5 + aPhase * 1.3), sin(uTime * 0.45 + aPhase * 0.7)) * 0.09;",
+          "  vec3 toM = uMouse - pos;",
+          "  float md = length(toM);",
+          "  float pull = smoothstep(6.5, 0.0, md) * uMouseOn;",
+          "  pos += (toM / max(md, 0.001)) * pull * 1.05;",
+          "  pos += vec3(-toM.y, toM.x, 0.0) * pull * 0.12;",
+          "  float bt = uTime - uBurst.w;",
+          "  if (bt > 0.0 && bt < 2.2) {",
+          "    vec3 dv = pos - uBurst.xyz;",
+          "    float dist = length(dv);",
+          "    float wave = exp(-abs(dist - bt * 15.0) * 0.5) * (1.0 - bt / 2.2);",
+          "    pos += (dv / max(dist, 0.001)) * wave * 2.6;",
+          "  }",
+          "  vTw = 0.72 + 0.28 * sin(uTime * (0.8 + aPhase * 0.35) + aPhase * 6.0);",
+          "  vec4 mv = modelViewMatrix * vec4(pos, 1.0);",
+          "  gl_PointSize = aScale * uPR * (150.0 / -mv.z) * (1.0 + swell * 0.35);",
+          "  gl_Position = projectionMatrix * mv;",
+          "}"
+        ].join("\n"),
+        fragmentShader: [
+          "varying vec3 vColor;",
+          "varying float vTw;",
+          "void main() {",
+          "  float d = length(gl_PointCoord - 0.5);",
+          "  float a = pow(smoothstep(0.5, 0.0, d), 1.7);",
+          "  gl_FragColor = vec4(vColor, a * vTw);",
+          "}"
+        ].join("\n"),
+        vertexColors: true
+      });
+
+      var points = new THREE.Points(geo, mat);
+      points.frustumCulled = false;
+      scene.add(points);
+
+      /* ================= 背景星空 ================= */
+      function softCircleTexture(inner, outer) {
+        var c = document.createElement("canvas");
+        c.width = c.height = 64;
+        var g = c.getContext("2d");
+        var grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        grad.addColorStop(0, inner);
+        grad.addColorStop(1, outer);
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 64, 64);
+        var tex = new THREE.CanvasTexture(c);
+        return tex;
+      }
+      var starTex = softCircleTexture("rgba(255,255,255,1)", "rgba(255,255,255,0)");
+
+      function makeStars(count, rMin, rMax, size, opacity) {
+        var g = new THREE.BufferGeometry();
+        var p = new Float32Array(count * 3), c = new Float32Array(count * 3);
+        var tints = [[1, 1, 1], [0.75, 0.83, 1], [1, 0.88, 0.72], [0.85, 0.75, 1]];
+        for (var i = 0; i < count; i++) {
+          var v = new THREE.Vector3().randomDirection().multiplyScalar(rand(rMin, rMax));
+          p[i * 3] = v.x; p[i * 3 + 1] = v.y; p[i * 3 + 2] = v.z;
+          var t = tints[Math.floor(Math.random() * tints.length)];
+          var b = rand(0.35, 1);
+          c[i * 3] = t[0] * b; c[i * 3 + 1] = t[1] * b; c[i * 3 + 2] = t[2] * b;
+        }
+        g.setAttribute("position", new THREE.BufferAttribute(p, 3));
+        g.setAttribute("color", new THREE.BufferAttribute(c, 3));
+        var m = new THREE.PointsMaterial({
+          size: size, map: starTex, vertexColors: true, transparent: true, opacity: opacity,
+          depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true
+        });
+        var pts = new THREE.Points(g, m);
+        pts.frustumCulled = false;
+        return pts;
+      }
+      var starsFar = makeStars(isCoarse ? 900 : 1500, 70, 130, 1.5, 0.85);
+      var starsNear = makeStars(isCoarse ? 260 : 420, 42, 66, 0.85, 0.6);
+      scene.add(starsFar); scene.add(starsNear);
+
+      /* 极淡的星云，只作纵深 */
+      function nebula(color, x, y, z, scale, opacity) {
+        var tex = softCircleTexture(color, "rgba(0,0,0,0)");
+        var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: opacity, depthWrite: false, blending: THREE.AdditiveBlending }));
+        sp.position.set(x, y, z);
+        sp.scale.set(scale, scale, 1);
+        scene.add(sp);
+      }
+      nebula("rgba(96,72,190,0.55)", -20, 9, -46, 62, 0.16);
+      nebula("rgba(255,130,60,0.4)", 24, -13, -52, 48, 0.10);
+      nebula("rgba(50,90,200,0.5)", 6, -20, -58, 70, 0.12);
+
+      /* ================= 流星 ================= */
+      var meteorTexC = document.createElement("canvas");
+      meteorTexC.width = 256; meteorTexC.height = 16;
+      (function () {
+        var g = meteorTexC.getContext("2d");
+        var grad = g.createLinearGradient(0, 0, 256, 0);
+        grad.addColorStop(0, "rgba(255,255,255,0)");
+        grad.addColorStop(0.75, "rgba(190,205,255,0.55)");
+        grad.addColorStop(1, "rgba(255,255,255,1)");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 256, 16);
+        var fade = g.createLinearGradient(0, 0, 0, 16);
+        fade.addColorStop(0, "rgba(0,0,0,1)");
+        fade.addColorStop(0.5, "rgba(0,0,0,0)");
+        fade.addColorStop(1, "rgba(0,0,0,1)");
+        g.globalCompositeOperation = "destination-out";
+        g.fillStyle = fade;
+        g.fillRect(0, 0, 256, 16);
+      })();
+      var meteor = new THREE.Mesh(
+        new THREE.PlaneGeometry(11, 0.55),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(meteorTexC), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })
+      );
+      meteor.visible = false;
+      scene.add(meteor);
+      var meteorState = { active: false, t: 0, dur: 1, next: rand(2.5, 5), vx: 0, vy: 0 };
+
+      function launchMeteor(now) {
+        var sx = rand(-16, 26), sy = rand(9, 17);
+        meteor.position.set(sx, sy, rand(-24, -10));
+        var ang = Math.PI + rand(0.5, 0.78); /* 向左下 */
+        var speed = rand(26, 36);
+        meteorState.vx = Math.cos(ang) * speed;
+        meteorState.vy = Math.sin(ang) * speed;
+        meteor.rotation.z = ang;
+        meteorState.active = true;
+        meteorState.t = 0;
+        meteorState.dur = rand(0.8, 1.15);
+        meteor.visible = true;
+      }
+
+      /* ================= 形态切换 ================= */
+      var curIdx = 0, targetIdx = 0, morphing = false, morphStart = 0;
+      var MORPH_MS = 2300;
+      var captionEl = document.getElementById("caption");
+      var nameEl = document.getElementById("shapeName");
+      var lineEl = document.getElementById("shapeLine");
+      var dockBtns = Array.prototype.slice.call(document.querySelectorAll("#dock button[data-shape]"));
+
+      function applyShape(i) {
+        geo.setAttribute("position", new THREE.BufferAttribute(shapeData[i].pos, 3));
+        geo.setAttribute("color", new THREE.BufferAttribute(shapeData[i].col, 3));
+        geo.setAttribute("aTarget", new THREE.BufferAttribute(shapeData[i].pos, 3));
+        geo.setAttribute("aColB", new THREE.BufferAttribute(shapeData[i].col, 3));
+        uniforms.uMorph.value = 0;
+        curIdx = i;
+      }
+      function goToShape(i, fromTour) {
+        if (i === targetIdx && (morphing || curIdx === i)) return;
+        if (morphing) applyShape(targetIdx);
+        targetIdx = i;
+        geo.setAttribute("aTarget", new THREE.BufferAttribute(shapeData[i].pos, 3));
+        geo.setAttribute("aColB", new THREE.BufferAttribute(shapeData[i].col, 3));
+        morphing = true;
+        morphStart = performance.now();
+        nameEl.textContent = SHAPES[i].name;
+        lineEl.textContent = SHAPES[i].line;
+        captionEl.classList.remove("swap");
+        void captionEl.offsetWidth;
+        captionEl.classList.add("swap");
+        dockBtns.forEach(function (b) { b.classList.toggle("active", Number(b.getAttribute("data-shape")) === i); });
+        if (!fromTour) tourReset();
+      }
+      dockBtns.forEach(function (b) {
+        b.addEventListener("click", function () { goToShape(Number(b.getAttribute("data-shape")), false); });
+      });
+
+      /* ================= 自动巡游 ================= */
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var tourOn = !reduceMotion;
+      var tourBtn = document.getElementById("tourBtn");
+      var tourTimer = null;
+      function tourReset() {
+        if (tourTimer) { clearInterval(tourTimer); tourTimer = null; }
+        if (tourOn) {
+          tourTimer = setInterval(function () { goToShape((targetIdx + 1) % SHAPES.length, true); }, 5200);
+        }
+      }
+      function syncTourBtn() { tourBtn.setAttribute("aria-pressed", tourOn ? "true" : "false"); }
+      tourBtn.addEventListener("click", function () { tourOn = !tourOn; syncTourBtn(); tourReset(); });
+      syncTourBtn();
+      tourReset();
+
+      /* ================= 交互 ================= */
+      var pointerNDC = new THREE.Vector2(0, 0);
+      var mouseWorld = new THREE.Vector3();
+      var mouseLocal = new THREE.Vector3(0, 0, 999);
+      var mouseStrength = 0, lastPointerAt = -10;
+      var camZ = 27, camZT = 27;
+      var clock = new THREE.Clock();
+
+      function updatePointer(cx, cy) {
+        pointerNDC.x = (cx / window.innerWidth) * 2 - 1;
+        pointerNDC.y = -(cy / window.innerHeight) * 2 + 1;
+        lastPointerAt = clock.elapsedTime;
+      }
+      function pointerToLocal() {
+        var v = new THREE.Vector3(pointerNDC.x, pointerNDC.y, 0.5).unproject(camera);
+        var dir = v.sub(camera.position).normalize();
+        var dist = -camera.position.z / dir.z;
+        mouseWorld.copy(camera.position).add(dir.multiplyScalar(dist));
+        points.updateMatrixWorld();
+        mouseLocal.copy(mouseWorld);
+        points.worldToLocal(mouseLocal);
+      }
+      canvas.addEventListener("pointermove", function (e) { updatePointer(e.clientX, e.clientY); });
+      canvas.addEventListener("pointerdown", function (e) {
+        updatePointer(e.clientX, e.clientY);
+        pointerToLocal();
+        uniforms.uBurst.value.set(mouseLocal.x, mouseLocal.y, mouseLocal.z, clock.elapsedTime);
+      });
+      canvas.addEventListener("pointerleave", function () { lastPointerAt = -10; });
+      canvas.addEventListener("wheel", function (e) {
+        e.preventDefault();
+        camZT = Math.max(14, Math.min(46, camZT + e.deltaY * 0.022));
+      }, { passive: false });
+
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { goToShape((targetIdx + 1) % SHAPES.length, false); }
+        else if (e.key === "ArrowLeft") { goToShape((targetIdx + SHAPES.length - 1) % SHAPES.length, false); }
+        else if (e.key >= "1" && e.key <= "7") { goToShape(Number(e.key) - 1, false); }
+      });
+
+      window.addEventListener("resize", function () {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      /* ================= 帧率自适应 ================= */
+      var frameCount = 0, slowTime = 0;
+      function adaptQuality(dt) {
+        frameCount++;
+        if (dt > 0.024) slowTime += dt; else slowTime = Math.max(0, slowTime - dt * 0.5);
+        if (frameCount === 240 && slowTime > 1.6 && PR > 1) {
+          PR = 1;
+          renderer.setPixelRatio(1);
+          uniforms.uPR.value = 1;
+        }
+      }
+
+      /* ================= 主循环 ================= */
+      function animate() {
+        requestAnimationFrame(animate);
+        var dt = Math.min(clock.getDelta(), 0.05);
+        var t = clock.elapsedTime;
+        uniforms.uTime.value = t;
+
+        if (morphing) {
+          var p = (performance.now() - morphStart) / MORPH_MS;
+          if (p >= 1) { applyShape(targetIdx); morphing = false; }
+          else uniforms.uMorph.value = easeInOutCubic(p);
+        }
+
+        /* 鼠标牵引强度淡入淡出 */
+        var want = (t - lastPointerAt < 2.6) ? 1 : 0;
+        mouseStrength += (want - mouseStrength) * Math.min(1, dt * 5);
+        uniforms.uMouseOn.value = mouseStrength;
+        if (mouseStrength > 0.01) {
+          pointerToLocal();
+          uniforms.uMouse.value.copy(mouseLocal);
+        }
+
+        /* 相机视差 + 缩放平滑 */
+        camZ += (camZT - camZ) * Math.min(1, dt * 4);
+        var tx = pointerNDC.x * 2.3;
+        var ty = 1.4 - pointerNDC.y * 1.3;
+        camera.position.x += (tx - camera.position.x) * Math.min(1, dt * 2.4);
+        camera.position.y += (ty - camera.position.y) * Math.min(1, dt * 2.4);
+        camera.position.z = camZ;
+        camera.lookAt(0, 0, 0);
+
+        /* 整体缓慢旋转 */
+        var spin = reduceMotion ? 0.004 : 0.02;
+        points.rotation.y = t * spin;
+        points.rotation.x = Math.sin(t * 0.07) * 0.045;
+        starsFar.rotation.y = t * 0.0022;
+        starsNear.rotation.y = -t * 0.0035;
+
+        /* 流星 */
+        if (!meteorState.active) {
+          meteorState.next -= dt;
+          if (meteorState.next <= 0) { launchMeteor(t); meteorState.next = rand(3.5, 8.5); }
+        } else {
+          meteorState.t += dt;
+          var mp = meteorState.t / meteorState.dur;
+          if (mp >= 1) { meteorState.active = false; meteor.visible = false; meteor.material.opacity = 0; }
+          else {
+            meteor.position.x += meteorState.vx * dt;
+            meteor.position.y += meteorState.vy * dt;
+            meteor.material.opacity = Math.sin(mp * Math.PI) * 0.9;
+          }
+        }
+
+        adaptQuality(dt);
+        renderer.render(scene, camera);
+      }
+      animate();
+    })();
+    </script>
+  </body>
 </html>
