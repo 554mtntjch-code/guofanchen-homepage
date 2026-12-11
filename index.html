@@ -3745,17 +3745,30 @@
       var runNonceKey = "";
       function requestRunNonce(dstr) {
         runNonce = null;
-        runNonceKey = curDiffKey + "|" + (dstr || "");
+        var key = curDiffKey + "|" + (dstr || "");
+        runNonceKey = key;
         var body = { diff: curDiffKey };
         if (dstr) body.date = dstr.replace(/-/g, "");
-        lbFetch("/nonce", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body)
-        }).then(function (res) {
-          if (res && res.nonce) runNonce = String(res.nonce);
-          else if (res && res.token) runNonce = String(res.token);
-        }).catch(function () { runNonce = null; });
+        /* 第15轮：领 nonce 失败自动重试（快速重开易撞 10 次/分钟限流，旧版失败即整局无码提交必 403） */
+        var attempt = function (n) {
+          lbFetch("/nonce", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+          }).then(function (res) {
+            if (runNonceKey !== key) return;
+            if (res && res.nonce) runNonce = String(res.nonce);
+            else if (res && res.token) runNonce = String(res.token);
+            else if (n < 2) setTimeout(function () { attempt(n + 1); }, 1500);
+          }).catch(function (err) {
+            if (runNonceKey !== key) return;
+            if (n >= 2) { runNonce = null; return; }
+            var wait = 1500;
+            if (err && err.status === 429) wait = Math.min(8000, Math.max(1500, (parseInt(err.retryAfter, 10) || 3) * 1000));
+            setTimeout(function () { attempt(n + 1); }, wait);
+          });
+        };
+        attempt(0);
       }
       var nickInputEl = document.getElementById("nickInput");
       var submitGlobalBtnEl = document.getElementById("submitGlobalBtn");
@@ -3779,7 +3792,13 @@
         if (ctl) { opts.signal = ctl.signal; timer = setTimeout(function () { ctl.abort(); }, 12000); }
         return fetch(LB_API + path, opts).then(function (r) {
           if (timer) clearTimeout(timer);
-          if (!r.ok) { var he = new Error("HTTP " + r.status); he.status = r.status; he.retryAfter = r.headers.get("Retry-After"); throw he; }
+          if (!r.ok) {
+            return r.text().then(function (t) {
+              var he = new Error("HTTP " + r.status); he.status = r.status; he.retryAfter = r.headers.get("Retry-After");
+              try { he.code = JSON.parse(t).code || ""; } catch (e) { he.code = ""; }
+              throw he;
+            });
+          }
           return r.json();
         }, function (err) { if (timer) clearTimeout(timer); throw err; });
       }
@@ -3788,34 +3807,44 @@
         if (!pendingGlobal) { setGlobalStatus("还没有可提交的成绩，先打一局吧"); return; }
         var name = nickInputEl ? nickInputEl.value.replace(/^\s+|\s+$/g, "") : "";
         if (!name) { setGlobalStatus("先填个昵称再提交"); if (nickInputEl) nickInputEl.focus(); return; }
+        if (!pendingGlobal.nonce) { setGlobalStatus("本局没连上排行榜服务器，成绩只能留在本地"); return; }
         saveNick(name);
         globalSubmitting = true;
         if (submitGlobalBtnEl) { submitGlobalBtnEl.disabled = true; submitGlobalBtnEl.textContent = "提交中…"; }
         setGlobalStatus("正在提交到全球榜…");
         var payload = { name: name, score: pendingGlobal.score, combo: pendingGlobal.combo, time: pendingGlobal.time, diff: pendingGlobal.diff };
         if (pendingGlobal.daily) payload.daily = pendingGlobal.daily;
-        if (pendingGlobal.nonce) payload.nonce = pendingGlobal.nonce;
-        lbFetch("/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        }).then(function (res) {
-          globalSubmitting = false;
-          if (submitGlobalBtnEl) { submitGlobalBtnEl.disabled = false; submitGlobalBtnEl.textContent = "再提交一次"; }
-          if (res && res.ok) {
-            setGlobalStatus(typeof res.rank === "number" ? ("提交成功！你现在是全球第 " + res.rank + " 名") : "提交成功！");
-          } else if (res && (res.error || res.reason || res.message)) {
-            setGlobalStatus("成绩未通过校验");
-          } else {
-            setGlobalStatus("提交没成功，可以再试一次");
-          }
-        }).catch(function (err) {
-          globalSubmitting = false;
-          if (submitGlobalBtnEl) { submitGlobalBtnEl.disabled = false; submitGlobalBtnEl.textContent = "提交到全球榜"; }
-          if (err && err.status === 429) setGlobalStatus(Number(err.retryAfter) > 3600 ? "今天提交次数已达上限，明天再来挑战" : "提交太频繁，请等 " + (parseInt(err.retryAfter, 10) || 60) + " 秒再试");
-          else if (err && /^HTTP 4/.test(String(err.message || ""))) setGlobalStatus("成绩未通过校验");
-          else setGlobalStatus("提交失败，网络可能不通，点按钮重试");
-        });
+        payload.nonce = pendingGlobal.nonce;
+        /* 第15轮：服务端提交已幂等，网络失败/409 自动重试一次（同 nonce 同成绩，服务端回放首次结果） */
+        var doSubmit = function (retried) {
+          lbFetch("/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          }).then(function (res) {
+            globalSubmitting = false;
+            if (submitGlobalBtnEl) { submitGlobalBtnEl.disabled = false; submitGlobalBtnEl.textContent = "再提交一次"; }
+            if (res && res.ok) {
+              setGlobalStatus(typeof res.rank === "number" ? ("提交成功！你现在是全球第 " + res.rank + " 名") : "提交成功！");
+            } else if (res && (res.error || res.reason || res.message)) {
+              setGlobalStatus("成绩未通过校验");
+            } else {
+              setGlobalStatus("提交没成功，可以再试一次");
+            }
+          }).catch(function (err) {
+            if (!retried && err && (err.status === 409 || !err.status)) {
+              setTimeout(function () { doSubmit(true); }, err.status === 409 ? 2000 : 1500);
+              return;
+            }
+            globalSubmitting = false;
+            if (submitGlobalBtnEl) { submitGlobalBtnEl.disabled = false; submitGlobalBtnEl.textContent = "提交到全球榜"; }
+            if (err && err.status === 429) setGlobalStatus(Number(err.retryAfter) > 3600 ? "今天提交次数已达上限，明天再来挑战" : "提交太频繁，请等 " + (parseInt(err.retryAfter, 10) || 60) + " 秒再试");
+            else if (err && err.code === "nonce_expired") setGlobalStatus("本局校验已过期，成绩未提交");
+            else if (err && /^HTTP 4/.test(String(err.message || ""))) setGlobalStatus("成绩未通过校验");
+            else setGlobalStatus("提交失败，网络可能不通，点按钮重试");
+          });
+        };
+        doSubmit(false);
       }
       if (submitGlobalBtnEl) submitGlobalBtnEl.addEventListener("click", submitGlobal);
       function diffLabel(d) {
