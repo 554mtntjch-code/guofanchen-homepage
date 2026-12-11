@@ -3812,7 +3812,7 @@
         }).catch(function (err) {
           globalSubmitting = false;
           if (submitGlobalBtnEl) { submitGlobalBtnEl.disabled = false; submitGlobalBtnEl.textContent = "提交到全球榜"; }
-          if (err && err.status === 429) setGlobalStatus(Number(err.retryAfter) > 3600 ? "今天提交次数已达上限，明天再来挑战" : "提交太频繁，请等一分钟再试");
+          if (err && err.status === 429) setGlobalStatus(Number(err.retryAfter) > 3600 ? "今天提交次数已达上限，明天再来挑战" : "提交太频繁，请等 " + (parseInt(err.retryAfter, 10) || 60) + " 秒再试");
           else if (err && /^HTTP 4/.test(String(err.message || ""))) setGlobalStatus("成绩未通过校验");
           else setGlobalStatus("提交失败，网络可能不通，点按钮重试");
         });
