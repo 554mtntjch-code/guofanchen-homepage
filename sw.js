@@ -1,7 +1,8 @@
-// 星尘大冒险 Service Worker v11
+// 星尘大冒险 Service Worker v12
 // 策略：页面导航网络优先（永远拿最新 HTML），静态资源缓存优先，跨域请求不拦截。
-const CACHE = "xingchen-v11";
-const ASSETS = ["/", "/index.html", "/three.min.js", "/manifest.json", "/icon-192.png", "/icon-512.png", "/og.png"];
+// v12（2026-12-11）：three.min.js 版本化 ?v=158（绕 GitHub Pages 10 分钟缓存），预缓存同步改。
+const CACHE = "xingchen-v12";
+const ASSETS = ["/", "/index.html", "/three.min.js?v=158", "/manifest.json", "/icon-192.png", "/icon-512.png", "/og.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
