@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="星尘大冒险每日挑战：90 秒限时，布局由日期种子固定，同一天所有人打同一张图，比谁分高。" />
+    <meta property="og:title" content="每日挑战 · 星尘大冒险" />
+    <meta property="og:description" content="90 秒限时，日期种子固定布局，同一天所有人打同一张图。来挑战今天的星尘大冒险每日局。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://guofanchen.cv/daily/" />
+    <link rel="canonical" href="https://guofanchen.cv/daily/" />
+    <meta property="og:image" content="https://guofanchen.cv/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="每日挑战 · 星尘大冒险" />
+    <meta name="twitter:description" content="90 秒限时，日期种子固定布局，同一天所有人打同一张图。" />
+    <meta name="twitter:image" content="https://guofanchen.cv/og.png" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 62 37 97 37 68 58 79 93 50 71 21 93 32 58 3 37 38 37Z' fill='%23ffd166'/%3E%3C/svg%3E" />
+    <meta name="theme-color" content="#0a0d2e" />
+    <title>每日挑战 · 星尘大冒险</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+        padding: 24px 16px; color: #eef1ff;
+        font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+        background:
+          radial-gradient(120% 90% at 78% -10%, rgba(88, 60, 160, 0.34) 0%, rgba(88, 60, 160, 0) 55%),
+          radial-gradient(90% 70% at 12% 108%, rgba(30, 64, 140, 0.30) 0%, rgba(30, 64, 140, 0) 55%),
+          linear-gradient(168deg, #070818, #0a0d2a 55%, #080716);
+      }
+      .card { width: 100%; max-width: 520px; text-align: center; }
+      .star { width: 64px; height: 64px; filter: drop-shadow(0 0 18px rgba(255, 209, 102, 0.65)); }
+      h1 {
+        margin: 14px 0 6px; font-size: clamp(32px, 8vw, 46px); font-weight: 900; letter-spacing: 0.08em;
+        background: linear-gradient(100deg, #ffffff 8%, #aebaff 30%, #7dd7ff 47%, #c9a7ff 62%, #ffb37a 78%, #ff8fb2 90%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .date-line { margin: 0 0 18px; color: rgba(190, 198, 240, 0.85); font-size: 15px; letter-spacing: 0.06em; }
+      .date-line b { color: #ffd166; }
+      .rules {
+        margin: 0 auto 26px; padding: 16px 20px; text-align: left; line-height: 1.9; font-size: 15px;
+        color: rgba(226, 232, 255, 0.92);
+        background: rgba(20, 24, 60, 0.55); border: 1px solid rgba(140, 155, 255, 0.28); border-radius: 16px;
+      }
+      .rules b { color: #7dd7ff; }
+      .btn {
+        display: inline-block; padding: 15px 38px; border-radius: 999px; text-decoration: none;
+        font-size: 18px; font-weight: 800; letter-spacing: 0.06em; color: #241016;
+        background: linear-gradient(90deg, #ffb347, #ff7eb6);
+        box-shadow: 0 10px 30px rgba(255, 150, 90, 0.35);
+      }
+      .btn:active { transform: scale(0.98); }
+      .sub { margin-top: 16px; font-size: 14px; }
+      .sub a { color: rgba(174, 186, 255, 0.9); }
+      .note { margin-top: 10px; font-size: 13px; color: rgba(190, 198, 240, 0.6); min-height: 1.2em; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 62 37 97 37 68 58 79 93 50 71 21 93 32 58 3 37 38 37Z" fill="#ffd166"/></svg>
+      <h1>每日挑战</h1>
+      <p class="date-line" id="dateLine">星尘大冒险 · 每日一局</p>
+      <div class="rules">
+        <div><b>90 秒</b>限时，时间到自动结算。</div>
+        <div>布局由<b>日期种子</b>固定：同一天所有人打同一张图，拼的是操作。</div>
+        <div>收集星尘得分、躲开红色陨石，成绩计入每日挑战榜与本地最佳。</div>
+        <div>每天 0 点换新图，旧日期的挑战链接也能回打。</div>
+      </div>
+      <a class="btn" id="startBtn" href="/">开始挑战</a>
+      <p class="note" id="note"></p>
+      <p class="sub"><a href="/">回主页玩普通模式</a></p>
+    </main>
+    <script>
+      (function () {
+        function p2(n) { return (n < 10 ? "0" : "") + n; }
+        function fmt(d) { return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); }
+        /* 与主页 urlDailyDate 同口径：8 位真实日期、不能是未来 */
+        function validDate(p) {
+          if (!p || !/^\d{8}$/.test(p)) return null;
+          var y = +p.slice(0, 4), m = +p.slice(4, 6), dd = +p.slice(6, 8);
+          var dt = new Date(y, m - 1, dd);
+          if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== dd) return null;
+          if (dt > new Date()) return null;
+          return p;
+        }
+        /* 日期来源：?d=YYYYMMDD，或路径 /daily/YYYYMMDD（主机做 fallback 时也能接住） */
+        var fromQuery = null, fromPath = null;
+        try { fromQuery = new URLSearchParams(window.location.search).get("d"); } catch (e) {}
+        var seg = window.location.pathname.split("/").filter(Boolean);
+        if (seg.length >= 2 && seg[0] === "daily") fromPath = seg[1];
+        var wanted = validDate(fromQuery) || validDate(fromPath);
+        var today = fmt(new Date()).replace(/-/g, "");
+        var target = wanted || today;
+        var pretty = target.slice(0, 4) + "-" + target.slice(4, 6) + "-" + target.slice(6, 8);
+        var isToday = target === today;
+        document.getElementById("dateLine").innerHTML =
+          "星尘大冒险 · " + (isToday ? "今日" : "该日") + "挑战 <b>" + pretty + "</b>";
+        var btn = document.getElementById("startBtn");
+        btn.href = "/?d=" + target;
+        btn.textContent = isToday ? "开始今日挑战 · 90 秒" : "开始 " + pretty + " 挑战 · 90 秒";
+        if ((fromQuery || fromPath) && !wanted) {
+          document.getElementById("note").textContent = "链接里的日期无效或还没到，已切换为今日挑战。";
+        }
+      })();
+    </script>
+  </body>
+</html>
