@@ -6,20 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="description" content="驾驶一颗青蓝星星穿梭星尘跑道：收集星尘、释放冲击波、迎战巨型陨石 Boss，支持双人同屏与每日挑战的休闲网页游戏。" />
-    <meta property="og:title" content="星尘大冒险 · 星尘跑道" />
+    <meta property="og:title" content="星尘大冒险" />
     <meta property="og:description" content="驾驶一颗青蓝星星穿梭星尘跑道：收集星尘、释放冲击波、迎战巨型陨石 Boss，支持双人同屏与每日挑战的休闲网页游戏。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://guofanchen.cv/" />
     <meta property="og:image" content="https://guofanchen.cv/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="星尘大冒险 · 星尘跑道" />
+    <meta name="twitter:title" content="星尘大冒险" />
     <meta name="twitter:description" content="驾驶一颗青蓝星星穿梭星尘跑道：收集星尘、释放冲击波、迎战巨型陨石 Boss，支持双人同屏与每日挑战的休闲网页游戏。" />
     <meta name="twitter:image" content="https://guofanchen.cv/og.png" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 62 37 97 37 68 58 79 93 50 71 21 93 32 58 3 37 38 37Z' fill='%23ffd166'/%3E%3C/svg%3E" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#0a0d2e" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
-    <title>星尘跑道</title>
+    <title>星尘大冒险</title>
     
     
     
@@ -692,6 +694,91 @@
       .hud-menu { pointer-events: auto; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: calc(100vw - 20px); padding: 8px 10px; background: var(--glass); border: 1px solid var(--glass-line); border-radius: 18px; backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 14px 40px rgba(0,0,10,.5); }
       .hud-menu[hidden] { display: none; }
       .hud-menu:empty { display: none; }
+
+      /* ---------- 锐评修复：首屏游戏 / HUD单行 / 互导 ---------- */
+      * { scrollbar-width: thin; scrollbar-color: rgba(160,170,255,.35) rgba(10,12,34,.6); }
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: rgba(10,12,34,.6); }
+      ::-webkit-scrollbar-thumb { background: rgba(160,170,255,.35); border-radius: 3px; }
+      .masthead h1 { text-shadow: 0 2px 18px rgba(0,0,0,.75); }
+      /* 观赏模式下开始按钮居中突出 */
+      .mode-btn { right: auto; left: 50%; transform: translateX(-50%); top: auto;
+        bottom: calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 96px);
+        font-size: 17px; font-weight: 700; letter-spacing: .22em; padding: 15px 40px 15px 44px;
+        background: linear-gradient(120deg,#ffc98a,#ffa14f 55%,#ff8a3d); color: #2a1503; border: 0;
+        box-shadow: 0 14px 40px rgba(255,150,60,.45); }
+      .mode-btn:hover { background: linear-gradient(120deg,#ffd9a8,#ffab5e 55%,#ff9448); }
+      .ai-btn, .codex-btn { left: auto; right: 16px; transform: none; bottom: auto;
+        font-size: 12px; font-weight: 400; letter-spacing: .1em; padding: 8px 14px; min-height: 38px; }
+      .ai-btn { top: 16px; background: rgba(8,24,40,.5); color: #bdefff; border: 1px solid rgba(125,215,255,.45); box-shadow: none; }
+      .codex-btn { top: 62px; background: rgba(6,30,18,.5); color: #c9ffe0; border: 1px solid rgba(61,255,142,.4); box-shadow: none; }
+      /* HUD 单行 ≤56px */
+      .hud { top: max(8px, env(safe-area-inset-top,0px)); gap: 4px; }
+      .hud-bar { flex-wrap: nowrap; justify-content: space-between; gap: 10px;
+        width: min(1180px, calc(100vw - 16px)); max-width: calc(100vw - 16px);
+        height: 48px; max-height: 56px; padding: 5px 14px; border-radius: 999px;
+        background: rgba(10,12,32,.42); overflow: hidden; }
+      .hud-score b { font-size: 18px; }
+      .hud-combo b { font-size: 13.5px; }
+      .hud-lives { font-size: 14px; letter-spacing: 2px; }
+      .hud-wave { padding: 5px 10px; font-size: 12px; }
+      .hud-mini-btn, .hud-exit { min-height: 34px; padding: 5px 11px; font-size: 12px; }
+      .hud-gear-btn { display: inline-flex; width: 34px; height: 34px; min-height: 34px; }
+      .hud-scene { display: none; }
+      .hud-buffs { position: absolute; top: 56px; left: 50%; transform: translateX(-50%); }
+      .hud-evo { flex: 1 1 auto; max-width: 300px; min-width: 70px; text-align: center; }
+      .hud-evo .evo-label { font-size: 10.5px; letter-spacing: .16em; color: var(--ink-faint); white-space: nowrap; }
+      .evo-track { height: 5px; border-radius: 3px; background: rgba(255,255,255,.14); overflow: hidden; margin-top: 3px; }
+      .evo-track > span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg,#7dd7ff,#c9a7ff,#ffd166); transition: width .3s ease; }
+      @media (max-width: 720px) {
+        .hud-bar { gap: 7px; padding: 5px 10px; border-radius: 999px; }
+        .hud-label { display: none; }
+        .combo-track { display: none; }
+        .hud-evo { max-width: 110px; }
+        .mode-btn { bottom: calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 150px); font-size: 16px; }
+        .ai-btn { top: max(12px, env(safe-area-inset-top,0px)); right: 12px; }
+        .codex-btn { top: calc(max(env(safe-area-inset-top,0px),0px) + 56px); right: 12px; }
+      }
+      /* 开始面板精简 + 次级折叠 */
+
+
+      @media (max-width: 720px) {
+        .hud-bar { gap: 5px; padding: 5px 8px; }
+        .hud-score b { font-size: 16px; }
+        .hud-combo b { font-size: 12px; }
+        .hud-lives { font-size: 10px; letter-spacing: 0; }
+        .hud-evo { min-width: 38px; max-width: 52px; }
+        .hud-evo .evo-label { font-size: 9.5px; letter-spacing: 0; }
+        .hud-wave { padding: 5px 7px; font-size: 11px; gap: 3px; }
+        #hudWaveTxt, #hudSkillTxt { display: none; }
+        .hud-mini-btn { padding: 5px 8px; font-size: 11px; }
+        .hud-gear-btn { width: 30px; height: 30px; min-height: 30px; }
+        .ai-btn, .codex-btn { bottom: auto; height: auto; }
+      }
+      #startOverlay .panel-btn-row { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
+      #startOverlay .panel-btn-row .big-btn { flex: 1 1 100%; margin-top: 14px; }
+      #startOverlay .panel-btn-row .ghost-btn { margin-top: 0; padding: 9px 18px; min-height: 42px; font-size: 13px; }
+      #startOverlay .panel-btn-row .best-line { flex: 1 1 100%; margin-top: 2px; }
+      #startOverlay .panel-btn-row .cross-links { flex: 1 1 100%; margin-top: 4px; }
+      #startOverlay .panel { width: min(460px, 94vw); padding: 26px 28px 22px; }
+      #startOverlay .panel-scroll { min-height: 0; overflow: visible; }
+      .more-fold { margin-top: 14px; text-align: center; }
+      .more-fold > summary { cursor: pointer; color: var(--ink-faint); font-size: 12.5px; letter-spacing: .2em; padding: 8px; list-style: none; }
+      .more-fold > summary::-webkit-details-marker { display: none; }
+      .more-fold > summary:hover { color: #fff; }
+      .more-fold .fold-body { max-height: 38dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0 2px 6px; }
+      /* 互导 */
+      .cross-links { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+      .cross-links a { color: var(--ink-dim); text-decoration: none; font-size: 12px; letter-spacing: .08em;
+        padding: 7px 13px; border: 1px solid var(--glass-line); border-radius: 999px; background: rgba(255,255,255,.04); }
+      .cross-links a:hover { color: #fff; border-color: rgba(255,179,122,.6); }
+      .cross-corner { position: fixed; right: 14px; bottom: calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);
+        z-index: 6; display: flex; gap: 6px; }
+      .cross-corner a { color: var(--ink-faint); text-decoration: none; font-size: 11.5px; letter-spacing: .06em;
+        padding: 6px 11px; border: 1px solid var(--glass-line); border-radius: 999px; background: rgba(10,12,32,.45); backdrop-filter: blur(10px); }
+      .cross-corner a:hover { color: #fff; }
+      body.gaming .cross-corner { display: none; }
+      @media (max-width: 720px) { .cross-corner { display: none; } }
       @media (max-height: 500px) {
         .hud { top: max(8px, env(safe-area-inset-top, 0px)); gap: 4px; }
         .hud-bar { flex-wrap: nowrap; gap: 10px; padding: 5px 12px; border-radius: 999px; max-width: calc(100vw - 12px); }
@@ -722,8 +809,8 @@
     <canvas id="scene" aria-label="星尘粒子画布：移动手指或鼠标牵引星尘，点按任意处引发星尘涟漪"></canvas>
 
     <header class="masthead">
-      <h1>星尘跑道</h1>
-      <p class="tagline"><span class="dot">●</span>跑向星辰大海</p>
+      <h1>星尘大冒险</h1>
+      <p class="tagline"><span class="dot">●</span>收集星尘 · 躲陨石 · 战 Boss</p>
     </header>
 
     <div class="meta" aria-hidden="true">
@@ -755,9 +842,10 @@
       <span>滚轮 — 拉近 / 拉远</span>
     </div>
 
-    <button type="button" class="mode-btn" id="modeBtn">进入游戏 · 星尘大冒险</button>
+    <button type="button" class="mode-btn" id="modeBtn">▶ 开始游戏</button>
     <button type="button" class="mode-btn ai-btn" id="aiBtn" aria-pressed="false">AI 演示：关</button>
     <button type="button" class="mode-btn codex-btn" id="codexBtn">形态图鉴</button>
+    <nav class="cross-corner" aria-label="更多小游戏"><a href="https://guofanchen.xyz/" target="_blank" rel="noopener">星尘合成</a><a href="https://guofanchen.xyz/ember/" target="_blank" rel="noopener">余烬之塔</a><a href="https://momo.cmd.page/" target="_blank" rel="noopener">星环防线3D</a></nav>
 
     <div class="hud" id="hud" hidden>
       <div class="hud-bar">
@@ -766,6 +854,7 @@
         <div class="hud-score" id="hudChalWrap" hidden><span class="hud-label">挑战剩余</span><b id="hudChalTime">90</b></div>
         <div class="hud-combo"><span class="hud-label">连击</span><b id="hudCombo">×1</b><span class="combo-track"><span id="hudComboFill"></span></span></div>
         <div class="hud-lives" id="hudLives" aria-label="剩余生命"></div>
+        <div class="hud-evo"><div class="evo-label" id="evoLabel">星星 Lv.1</div><div class="evo-track"><span id="evoFill"></span></div></div>
         <div class="hud-wave" id="hudWave">冲击波<span id="hudWaveTxt">就绪</span></div>
         <button type="button" class="hud-wave" id="skillBtn">时停<span id="hudSkillTxt">就绪</span></button>
         <button type="button" class="hud-mini-btn" id="pauseBtn">暂停</button>
@@ -773,7 +862,7 @@
         <button type="button" class="hud-mini-btn" id="musicBtn" aria-pressed="false">音乐开</button>
         <button type="button" class="hud-mini-btn" id="vibBtn" aria-pressed="false">震动开</button>
         <button type="button" class="hud-mini-btn" id="fsBtn">全屏</button>
-        <button type="button" class="hud-exit" id="exitGameBtn">退出游戏</button>
+        <button type="button" class="hud-exit" id="exitGameBtn">主菜单</button>
         <button type="button" class="hud-gear-btn" id="hudGearBtn" aria-label="更多设置" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33 1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82 1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       </div>
       <div class="hud-menu" id="hudMenu" hidden></div>
@@ -804,10 +893,11 @@
         </div>
         <div class="panel-scroll">
         <ul class="rules rules-quick">
-          <li>移动鼠标 / 拖动手指，控制你的星星</li>
-          <li>收集 <span class="gold">金色星尘</span> 得分，躲开 <span class="red">红色陨石</span></li>
-          <li>点击释放冲击波，按 <span class="pi">E</span> 释放时停</li>
+          <li>移动控制星星</li>
+          <li>吃 <span class="gold">金色星尘</span>，躲 <span class="red">红色陨石</span></li>
+          <li>点击放冲击波清场</li>
         </ul>
+        <details class="more-fold"><summary>更多 · 难度 / 双人 / 皮肤 / 详细玩法 ▾</summary><div class="fold-body">
         <div class="mini-sec">
           <div class="mini-sec-t">难度选择</div>
           <div class="skin-grid" id="diffGrid"></div>
@@ -869,6 +959,7 @@
           <div class="ach-list" id="achListStart"></div>
         </div>
         </div>
+        </div></details>
         </div>
         <div class="panel-btn-row panel-actions">
           <button type="button" class="big-btn" id="startBtn">开始冒险</button>
@@ -878,6 +969,8 @@
           <div class="best-line" id="dailyInfo">今日挑战：暂无成绩</div>
           <div class="best-line">挑战链接 <b id="dailyLink">guofanchen.cv/daily/…</b></div>
           <button type="button" class="ghost-btn" id="copyDailyBtn">复制今日挑战链接</button>
+          <button type="button" class="ghost-btn" id="watchBtn">观赏模式 · 粒子形态</button>
+          <nav class="cross-links" aria-label="更多小游戏"><a href="https://guofanchen.xyz/" target="_blank" rel="noopener">星尘合成</a><a href="https://guofanchen.xyz/ember/" target="_blank" rel="noopener">余烬之塔</a><a href="https://momo.cmd.page/" target="_blank" rel="noopener">星环防线3D</a></nav>
         </div>
       </div>
     </div>
@@ -891,7 +984,7 @@
         <div class="panel-btn-row panel-actions">
           <button type="button" class="big-btn" id="resumeBtn">继续游戏</button>
           <button type="button" class="ghost-btn" id="pauseRestartBtn">重新开始</button>
-          <button type="button" class="ghost-btn" id="pauseExitBtn">退出到观赏模式</button>
+          <button type="button" class="ghost-btn" id="pauseExitBtn">返回主菜单</button>
         </div>
       </div>
     </div>
@@ -931,7 +1024,8 @@
         <div class="panel-btn-row panel-actions">
           <button type="button" class="big-btn" id="restartBtn">再来一局</button>
           <button type="button" class="ghost-btn" id="cardBtn">生成成绩卡 · 下载 PNG</button>
-          <button type="button" class="ghost-btn" id="backWatchBtn">返回观赏模式</button>
+          <button type="button" class="ghost-btn" id="backWatchBtn">返回主菜单</button>
+          <nav class="cross-links" aria-label="更多小游戏"><a href="https://guofanchen.xyz/" target="_blank" rel="noopener">玩星尘合成</a><a href="https://guofanchen.xyz/ember/" target="_blank" rel="noopener">玩余烬之塔</a><a href="https://momo.cmd.page/" target="_blank" rel="noopener">玩星环防线3D</a></nav>
         </div>
       </div>
     </div>
@@ -2076,14 +2170,14 @@
       var hudGearBtn = document.getElementById("hudGearBtn");
       var hudMenuEl = document.getElementById("hudMenu");
       var hudBarEl = hudEl ? hudEl.querySelector(".hud-bar") : null;
-      var hudSecondaryIds = ["pauseBtn", "muteBtn", "musicBtn", "vibBtn", "fsBtn", "exitGameBtn"];
+      var hudSecondaryIds = ["muteBtn", "musicBtn", "vibBtn", "fsBtn", "exitGameBtn"];
       var hudSecondaryEls = [];
       for (var hs = 0; hs < hudSecondaryIds.length; hs++) { var hEl0 = document.getElementById(hudSecondaryIds[hs]); if (hEl0) hudSecondaryEls.push(hEl0); }
       var hudShortMq = window.matchMedia ? window.matchMedia("(max-height: 500px)") : null;
       function closeHudMenu() { if (hudMenuEl) hudMenuEl.hidden = true; if (hudGearBtn) hudGearBtn.setAttribute("aria-expanded", "false"); }
       function applyHudLayout() {
         if (!hudBarEl || !hudMenuEl) return;
-        var short = hudShortMq ? hudShortMq.matches : false;
+        var short = true; /* 锐评修复：音效/音乐/震动/全屏/主菜单常驻齿轮菜单，HUD保持单行 */
         var i, el;
         if (short) {
           for (i = 0; i < hudSecondaryEls.length; i++) hudMenuEl.appendChild(hudSecondaryEls[i]);
@@ -2172,7 +2266,7 @@
         hell: { name: "地狱", lives: 2, speed: 1.35, spawn: 0.7, mul: 2 }
       };
       var DIFF_ORDER = ["easy", "normal", "hell"];
-      function loadDiffKey() { try { var v = window.localStorage.getItem("xingchen-difficulty"); return DIFFS[v] ? v : "normal"; } catch (e) { return "normal"; } }
+      function loadDiffKey() { try { var v = window.localStorage.getItem("xingchen-difficulty"); return DIFFS[v] ? v : "easy"; } catch (e) { return "easy"; } /* 减法：默认简单，已选难度仍记住 */ }
       var curDiffKey = loadDiffKey();
       function renderDiffs() {
         var el = document.getElementById("diffGrid");
@@ -2692,9 +2786,12 @@
         var col = def.col;
         var grp = new THREE.Group();
         var glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex, color: col, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
-        glow.scale.set(3.6, 3.6, 1);
+        var isMath = (kind === "pi" || kind === "inf");
+        glow.scale.set(isMath ? 5.2 : 3.6, isMath ? 5.2 : 3.6, 1);
+        if (isMath) glow.material.opacity = 0.85;
         var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: col, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-        s.scale.set(2.1, 2.1, 1);
+        s.scale.set(isMath ? 3.0 : 2.1, isMath ? 3.0 : 2.1, 1);
+        if (isMath) { var ring = new THREE.Mesh(new THREE.RingGeometry(1.85, 2.0, 48), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })); ring.name = "mathRing"; grp.add(ring); }
         grp.add(glow); grp.add(s);
         grp.position.set(rand(-0.8, 0.8) * b.hw, rand(-0.8, 0.8) * b.hh, 0);
         gameGroup.add(grp);
@@ -2732,7 +2829,7 @@
         syncBossBar();
         var bw = document.getElementById("bossWarn"); if (bw) { bw.hidden = false; setTimeout(function(){ bw.hidden = true; }, 2600); }
         sfxBossWarn();
-        popup("巨型陨石 Boss 出现！", new THREE.Vector3(0, b.hh * 0.55, 0), true);
+        popup("巨型陨石 Boss 出现！", new THREE.Vector3(0, b.hh * 0.55, 0), true); tipOnce("boss", "Boss：用冲击波或吃 π 打它");
         flashV = Math.min(0.5, flashV + 0.2);
       }
       function damageBoss(n) {
@@ -2803,7 +2900,7 @@
         sfxEvolve();
         flashV = Math.min(0.65, flashV + 0.4);
         burstAt(playerPos, 55, 2, 8.5, 1.1, 2.2, FIREWORK_COLORS);
-        popup("星星进化！Lv." + (lv + 1) + " 收集范围提升", playerPos.clone(), true);
+        popup("星星进化！Lv." + (lv + 1) + " 收集范围提升", playerPos.clone(), true); tipOnce("evo", "收集星尘会进化：更大、吸得更远");
         if (lv >= 3) unlockAch("evo3");
       }
 
@@ -2880,8 +2977,16 @@
         var hearts = "";
         for (var i = 0; i < totalHearts; i++) hearts += i < G.lives ? "♥" : '<span class="lost">♥</span>';
         if (hudLivesEl._h !== hearts) { hudLivesEl.innerHTML = hearts; hudLivesEl._h = hearts; }
+        var evoFillEl = document.getElementById("evoFill"), evoLabelEl = document.getElementById("evoLabel");
+        if (evoFillEl && evoLabelEl) {
+          var thNow = evoThresh(), prevTh = G.evoLevel > 0 ? thNow[G.evoLevel - 1] : 0;
+          var nextTh = G.evoLevel < 3 ? thNow[G.evoLevel] : thNow[2];
+          var evoPct = G.evoLevel >= 3 ? 100 : Math.min(100, Math.max(0, (G.collected - prevTh) / Math.max(1, nextTh - prevTh) * 100));
+          evoFillEl.style.width = evoPct + "%";
+          var evoTxt = "星星 Lv." + (G.evoLevel + 1) + (G.evoLevel < 3 ? " · " + G.collected + "/" + nextTh : " · 满级");
+          if (evoLabelEl._t !== evoTxt) { evoLabelEl.textContent = evoTxt; evoLabelEl._t = evoTxt; }
+        }
         var buffs = "";
-        buffs += '<span class="buff-chip cyan">星星 Lv.' + (G.evoLevel + 1) + (G.evoLevel < 3 ? ' · 收集 ' + G.collected + '/' + evoThresh()[G.evoLevel] + ' 进化' : ' · 满级形态') + '</span>';
         if (bossObj) buffs += '<span class="buff-chip pink">Boss 战 · 冲击波或 π 命中它</span>';
         if (G.fever > 0) buffs += '<span class="buff-chip">狂热 ' + Math.ceil(G.fever) + 's · 距下阶段 ' + Math.max(0, G.nextFeverAt - G.score) + ' 分</span>';
         else buffs += '<span class="buff-chip">距狂热还差 ' + Math.max(0, G.nextFeverAt - G.score) + ' 分</span>';
@@ -3278,7 +3383,7 @@
           it.g.position.x += it.vx * dt;
           it.g.position.y += it.vy * dt;
           it.g.rotation.z = Math.sin(t * 2 + it.ph) * 0.14;
-          var ss = 1 + Math.sin(t * 3.4 + it.ph) * 0.1;
+          var ss = 1 + Math.sin(t * 3.4 + it.ph) * ((it.kind === "pi" || it.kind === "inf") ? 0.22 : 0.1);
           it.g.scale.set(ss, ss, 1);
           if (it.age >= it.life) { removeSpecial(i); continue; }
           if (it.g.position.distanceTo(playerPos) < 1.95 + G.evoLevel * 0.3) collectSpecial(i, 1); else if (duoOn && it.g.position.distanceTo(player2Pos) < 1.95 + G.evoLevel * 0.3) collectSpecial(i, 2);
@@ -3369,12 +3474,15 @@
         keepAwake(true);
       }
       var pendingGuideMode = null;
+      function tipOnce(key, msg) {
+        try { if (window.localStorage.getItem("xingchen-tip-" + key)) return; window.localStorage.setItem("xingchen-tip-" + key, "1"); } catch (e) {}
+        var b = viewHalf(); popup(msg, new THREE.Vector3(0, b.hh * 0.42, 0), true);
+      }
       function startGame(mode) {
         ensureAudio();
         var guideEl = document.getElementById("guideOverlay");
         if (guideEl && !guideEl.hidden) return; /* 引导未结束不启动游戏 */
-        var guided = false; try { guided = !!window.localStorage.getItem("xingchen-guided"); } catch (e) {}
-        if (!guided) { pendingGuideMode = mode || null; startOverlay.hidden = true; showGuide(); return; }
+        try { window.localStorage.setItem("xingchen-guided", "1"); } catch (e) {} /* 锐评修复：点开始直接玩，不再弹新手引导 */
         frameCount = 0; slowTime = 0;
         clearEntities();
         isDaily = (mode === "daily");
@@ -3414,6 +3522,7 @@
         hudSceneEl.textContent = SHAPES[targetIdx].name;
         keepAwake(true);
         syncHud();
+        setTimeout(function () { if (gameState === "playing") tipOnce("timestop", "按 E / 双击：时停冻结陨石 3 秒"); }, 6000);
       }
       function celebrateStarRain() {
         var box = document.getElementById("starRain");
@@ -3477,7 +3586,7 @@
       }
       /* 游戏模式降噪：背景装饰压暗约 30%，玩家/危险物/拾取物优先 */
       function applyGameDim(on) {
-        var f = on ? 0.7 : 1;
+        var f = on ? 0.68 : 1; /* 背景压暗约三成，亮色形态不抢前景 */
         trailUniforms.uDim.value = f;
         starsFar.material.opacity = 0.85 * f;
         starsNear.material.opacity = 0.6 * f;
@@ -3517,15 +3626,25 @@
         hudEl.hidden = true;
         tourReset();
       }
+      function backToMenu() {
+        gameState = "idle"; clearEntities(); gameGroup.visible = false;
+        pauseOverlay.hidden = true; overOverlay.hidden = true; hudEl.hidden = true;
+        document.getElementById("bestStart").textContent = bestScore; renderBests(); refreshDailyInfo();
+        startOverlay.hidden = false; focusFirstDialog(startOverlay);
+      }
       modeBtn.addEventListener("click", function () { ensureAudio(); enterGame(); });
+      var saveBtnEl = document.getElementById("saveBtn"), foldBodyEl = document.querySelector(".more-fold .fold-body");
+      if (saveBtnEl && foldBodyEl) { saveBtnEl.style.marginTop = "12px"; foldBodyEl.appendChild(saveBtnEl); }
+      var watchBtnEl = document.getElementById("watchBtn");
+      if (watchBtnEl) watchBtnEl.addEventListener("click", function () { exitGame(); });
       document.getElementById("startBtn").addEventListener("click", startGame);
       document.getElementById("restartBtn").addEventListener("click", startGame);
-      document.getElementById("exitGameBtn").addEventListener("click", exitGame);
-      document.getElementById("backWatchBtn").addEventListener("click", exitGame);
+      document.getElementById("exitGameBtn").addEventListener("click", backToMenu);
+      document.getElementById("backWatchBtn").addEventListener("click", backToMenu);
       document.getElementById("pauseBtn").addEventListener("click", function () { if (gameState === "playing") pauseGame(); else if (gameState === "paused") resumeGame(); });
       document.getElementById("resumeBtn").addEventListener("click", resumeGame);
       document.getElementById("pauseRestartBtn").addEventListener("click", startGame);
-      document.getElementById("pauseExitBtn").addEventListener("click", exitGame);
+      document.getElementById("pauseExitBtn").addEventListener("click", backToMenu);
       /* ===== 第10轮：Escape 统一关弹层（最先处理，观赏模式同样生效） ===== */
       function closeTopOverlay() {
         var gl = document.getElementById("globalOverlay");
@@ -3655,7 +3774,7 @@
         for (var al = 0; al < achLines.length; al++) g.fillText(achLines[al], W / 2, achFirstY + al * achLineH);
         g.fillStyle = "rgba(214,220,255,0.6)";
         g.font = "300 26px 'Noto Sans SC', sans-serif";
-        g.fillText(lastRun.dateStr + " · 星尘跑道 · 跑向星辰大海", W / 2, dateY);
+        g.fillText(lastRun.dateStr + " · 星尘大冒险 · guofanchen.cv", W / 2, dateY);
         /* ===== 第10轮：分享闭环——底部地址 + 二维码（25×25 点阵逐格绘制，带 4 格静区） ===== */
         var QR_ROWS = [
           "1111111011101010001111111",
@@ -4355,6 +4474,7 @@
 
       /* ===== 第10轮：带 ?d=YYYYMMDD 打开时，直接以该日期种子进入每日挑战 ===== */
       if (urlDaily) { enterGame(); startGame("daily"); }
+      else { enterGame(); } /* 锐评修复：首屏直接进游戏菜单，观赏模式降级为菜单小按钮 */
     })();
     </script>
   </body>
