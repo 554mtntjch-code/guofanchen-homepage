@@ -5,17 +5,18 @@
     <link rel="preload" as="script" href="three.min.js?v=158" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="驾驶一颗青蓝星星穿梭星尘世界：收集星尘、释放冲击波、迎战巨型陨石 Boss，支持双人同屏与每日挑战的休闲网页游戏。" />
+    <meta name="description" content="星尘大冒险：驾驶一颗青蓝星星收集星尘、躲开红色陨石、释放冲击波迎战巨型陨石 Boss，支持双人同屏与每日挑战的休闲网页游戏。" />
     <meta property="og:title" content="星尘大冒险" />
-    <meta property="og:description" content="驾驶一颗青蓝星星穿梭星尘世界：收集星尘、释放冲击波、迎战巨型陨石 Boss，支持双人同屏与每日挑战的休闲网页游戏。" />
+    <meta property="og:description" content="星尘大冒险：驾驶一颗青蓝星星收集星尘、躲开红色陨石、释放冲击波迎战巨型陨石 Boss，支持双人同屏与每日挑战的休闲网页游戏。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://guofanchen.cv/" />
+    <link rel="canonical" href="https://guofanchen.cv/" />
     <meta property="og:image" content="https://guofanchen.cv/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="星尘大冒险" />
-    <meta name="twitter:description" content="驾驶一颗青蓝星星穿梭星尘世界：收集星尘、释放冲击波、迎战巨型陨石 Boss，支持双人同屏与每日挑战的休闲网页游戏。" />
+    <meta name="twitter:description" content="星尘大冒险：驾驶一颗青蓝星星收集星尘、躲开红色陨石、释放冲击波迎战巨型陨石 Boss，支持双人同屏与每日挑战的休闲网页游戏。" />
     <meta name="twitter:image" content="https://guofanchen.cv/og.png" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 62 37 97 37 68 58 79 93 50 71 21 93 32 58 3 37 38 37Z' fill='%23ffd166'/%3E%3C/svg%3E" />
     <link rel="manifest" href="/manifest.json" />
@@ -815,9 +816,60 @@
         .mini-sec { margin-top: 10px; }
         .guide-step { min-height: 64px; }
       }
-</style>
+
+      /* r24 加载骨架：WebGL 初始化期间先出标题+粒子预览+进度，不空白 */
+      #bootLoader { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: radial-gradient(90% 70% at 50% 38%, rgba(70,60,170,.28), rgba(7,8,24,0) 65%), linear-gradient(168deg,#070818,#0a0d2a 55%,#080716); transition: opacity .45s ease; }
+      #bootLoader.done { opacity: 0; pointer-events: none; }
+      #bootLoader .boot-title { font-size: clamp(30px,7vw,52px); font-weight: 900; letter-spacing: .14em; text-indent: .14em; color: var(--ink); text-shadow: 0 0 34px rgba(120,140,255,.55); }
+      #bootLoader .boot-sub { color: var(--ink-dim); font-size: 14px; letter-spacing: .18em; }
+      #bootStars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+      #bootStars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #cfe0ff; opacity: .25; animation: bootTw 1.6s ease-in-out infinite alternate; }
+      @keyframes bootTw { from { opacity: .12; transform: scale(.7); } to { opacity: .95; transform: scale(1.5); } }
+      .boot-skel { width: min(420px,88vw); border: 1px solid var(--glass-line); border-radius: 18px; background: var(--glass); padding: 18px; display: grid; gap: 10px; }
+      .boot-skel .sk { height: 14px; border-radius: 7px; background: linear-gradient(90deg,rgba(160,170,255,.14),rgba(160,170,255,.34),rgba(160,170,255,.14)); background-size: 200% 100%; animation: bootSk 1.3s linear infinite; }
+      .boot-skel .sk.w60 { width: 60%; margin: 0 auto; } .boot-skel .sk.w80 { width: 80%; margin: 0 auto; }
+      .boot-skel .sk.btn { height: 46px; border-radius: 999px; }
+      @keyframes bootSk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+      .boot-track { width: min(420px,88vw); height: 8px; border-radius: 999px; background: rgba(160,170,255,.16); overflow: hidden; }
+      #bootFill { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg,#7dd7ff,#ffd166); transform-origin: left center; transform: scaleX(.04); animation: bootBar 4.2s cubic-bezier(.15,.75,.25,1) forwards; }
+      @keyframes bootBar { 0% { transform: scaleX(.04); } 55% { transform: scaleX(.62); } 82% { transform: scaleX(.86); } 100% { transform: scaleX(.94); } }
+      #bootPct { font-size: 15px; font-weight: 700; color: #ffd166; letter-spacing: .08em; }
+      #bootLabel { font-size: 13px; color: var(--ink-dim); }
+      @media (prefers-reduced-motion: reduce) { #bootFill,.boot-skel .sk,#bootStars i { animation: none; } }
+    </style>
   </head>
   <body>
+        <div id="bootLoader" role="status" aria-live="polite" aria-label="星尘大冒险加载中">
+      <div id="bootStars" aria-hidden="true"></div>
+      <div class="boot-title">星尘大冒险</div>
+      <div class="boot-sub">收集星尘 · 躲陨石 · 战 Boss</div>
+      <div class="boot-skel" aria-hidden="true"><div class="sk w60"></div><div class="sk w80"></div><div class="sk btn"></div></div>
+      <div class="boot-track" aria-hidden="true"><div id="bootFill"></div></div>
+      <div><span id="bootPct">4%</span> <span id="bootLabel">正在唤醒星尘…</span></div>
+    </div>
+    <script>
+      (function () { /* r24：进度在引擎下载期由定时器推进，同步初始化期靠 CSS 动画条，初始化完成淡出 */
+        var pct = 4, done = false, t0 = Date.now();
+        var pctEl = document.getElementById("bootPct"), labEl = document.getElementById("bootLabel"), box = document.getElementById("bootLoader");
+        var stars = document.getElementById("bootStars");
+        if (stars) for (var i = 0; i < 42; i++) { var d = document.createElement("i"); d.style.left = (Math.random()*98)+"vw"; d.style.top = (Math.random()*96)+"vh"; d.style.animationDelay = (Math.random()*1.6)+"s"; if (i%5===0) d.style.background="#ffd166"; stars.appendChild(d); }
+        var timer = setInterval(function () {
+          if (done) return;
+          pct = Math.min(92, pct + Math.max(1, (92-pct)*0.07));
+          if (pctEl) pctEl.textContent = Math.round(pct) + "%";
+          if (labEl && Date.now()-t0 > 15000) labEl.textContent = "加载较慢，网络恢复后刷新试试";
+        }, 160);
+        window.__bootDone = function () {
+          if (done) return; done = true; clearInterval(timer);
+          if (pctEl) pctEl.textContent = "100%";
+          if (labEl) labEl.textContent = "星尘就绪";
+          var fill = document.getElementById("bootFill");
+          if (fill) { fill.style.animation = "none"; fill.style.transform = "scaleX(1)"; }
+          if (box) { box.classList.add("done"); setTimeout(function(){ if (box.parentNode) box.parentNode.removeChild(box); }, 520); }
+        };
+        window.__bootStage = function (p, label) { if (!done) { pct = Math.max(pct, p); if (pctEl) pctEl.textContent = Math.round(pct)+"%"; if (labEl && label) labEl.textContent = label; } };
+      })();
+    </script>
     <canvas id="scene" aria-label="星尘粒子画布：移动手指或鼠标牵引星尘，点按任意处引发星尘涟漪"></canvas>
 
     <header class="masthead">
@@ -925,7 +977,7 @@
         <ul class="rules">
           <li>移动鼠标 / 拖动手指，控制星星移动</li>
           <li>收集 <span class="gold">金色星尘</span> 得分，连续收集触发连击倍率</li>
-          <li>躲开 <span class="red">红色陨石</span>，撞上扣 1 条命，一共 3 条</li>
+          <li>躲开 <span class="red">红色陨石</span>，撞上扣 1 条命（简单 5 条 · 普通 3 条 · 地狱 2 条，默认简单）</li>
           <li class="term-li"><span class="pi">π</span> 是高分星尘，<span class="inf">∞</span> 给你 8 秒护盾</li>
           <li class="term-li"><span class="gold">◎ 磁铁</span> 8 秒自动吸附周围星尘，<span class="pi">×2</span> 10 秒分数翻倍</li>
           <li class="term-li"><span class="red">♥ 生命星尘</span> 很稀有，吃到 +1 条命（最多 5 条）</li>
@@ -979,7 +1031,7 @@
           <button type="button" class="ghost-btn" id="dailyBtn">今日挑战 · 90 秒</button>
           <button type="button" class="ghost-btn" id="saveBtn">存档 · 导出 / 导入</button>
           <button type="button" class="ghost-btn" id="globalBtn">全球排行榜</button>
-          <div class="best-line" id="dailyInfo">今日挑战：暂无成绩</div>
+          <div class="best-line" id="dailyInfo">今日挑战 · 90 秒固定布局</div>
           <div class="best-line">挑战链接 <b id="dailyLink">guofanchen.cv/daily/…</b></div>
           <button type="button" class="ghost-btn" id="copyDailyBtn">复制今日挑战链接</button>
           <button type="button" class="ghost-btn" id="watchBtn">观赏模式 · 粒子形态</button>
@@ -1136,9 +1188,11 @@
     (function () {
       "use strict";
       if (!window.THREE) {
+        if (window.__bootDone) window.__bootDone();
         document.getElementById("fallback").style.display = "flex";
         return;
       }
+      if (window.__bootStage) window.__bootStage(68, "粒子引擎就绪，正在生成星空…"); /* r24 */
 
       /* ================= 基础设置 ================= */
       var canvas = document.getElementById("scene");
@@ -1146,6 +1200,7 @@
       try {
         renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, alpha: true, powerPreference: "high-performance" });
       } catch (e) {
+        if (window.__bootDone) window.__bootDone();
         document.getElementById("fallback").style.display = "flex";
         return;
       }
@@ -1367,6 +1422,7 @@
         { name: "极光之舞", line: "绿绸漫天，是夜空写给大地的诗", make: shapeAurora }
       ];
       var shapeData = SHAPES.map(function (s) { return s.make(); });
+      if (window.__bootStage) window.__bootStage(88, "星空生成完成，正在准备冒险…"); /* r24 */
 
       /* ================= 粒子系统 ================= */
       var geo = new THREE.BufferGeometry();
@@ -2290,7 +2346,7 @@
       try { if (typeof achUnlocked !== 'undefined' && achUnlocked && achUnlocked.length < curSkin.need) curSkin = SKINS[0]; } catch(e) {}
       function renderSkins(){var el=document.getElementById("skinGrid");if(!el)return;var html="";for(var i=0;i<SKINS.length;i++){var sk=SKINS[i];var locked=(typeof achUnlocked==='undefined'||!achUnlocked)?sk.need>0:achUnlocked.length<sk.need;var dotStyle=sk.dot.indexOf("linear")===0?("background:"+sk.dot):("background:"+sk.dot);html+='<button type="button" class="skin-item'+(curSkin.id===sk.id?" sel":"")+(locked?" locked":"")+'" data-skin="'+sk.id+'"><span class="skin-dot" style="'+dotStyle+'"></span>'+sk.name+(locked?(" · 需 "+sk.need+" 成就"):"")+'</button>';}el.innerHTML=html;var btns=el.querySelectorAll("[data-skin]");for(var j=0;j<btns.length;j++){btns[j].addEventListener("click",function(){var id=this.getAttribute("data-skin");var sk=skinById(id);if(((typeof achUnlocked==='undefined'||!achUnlocked)?0:achUnlocked.length)<sk.need){popup("皮肤未解锁：需要 "+sk.need+" 个成就",new THREE.Vector3(0,2,0),false);return;}curSkin=sk;saveSkinId(id);applySkin();renderSkins();});}}
       function applySkin(){if(!playerGlow)return;playerGlow.material.color.setHex(curSkin.glow);} /* 皮肤只改光晕/拖尾；星核恒为青蓝 + 深色描边/白环/呼吸光圈，保证玩家辨识度 */
-      function refreshDailyInfo(){var el=document.getElementById("dailyInfo");if(el){var rec=loadDaily()[todayStr()];el.textContent=rec?("今日挑战最佳 "+rec.best+" 分 · 已玩 "+(rec.plays||0)+" 次 · 布局按日期固定"):"今日挑战：暂无成绩 · 90 秒固定布局";}var lk=document.getElementById("dailyLink");if(lk){lk.textContent="guofanchen.cv/daily/…";lk.title=dailyLinkUrl();}}
+      function refreshDailyInfo(){var el=document.getElementById("dailyInfo");if(el){var rec=loadDaily()[todayStr()];el.textContent=rec?("今日挑战最佳 "+rec.best+" 分 · 已玩 "+(rec.plays||0)+" 次 · 布局按日期固定"):"今日挑战 · 90 秒固定布局 · 本地最高 " + loadBest() + " 分";}var lk=document.getElementById("dailyLink");if(lk){lk.textContent="guofanchen.cv/daily/…";lk.title=dailyLinkUrl();}}
 
       /* ===== 第5轮状态：难度 / 震动反馈 ===== */
       var DIFFS = {
@@ -2406,7 +2462,7 @@
       function renderHistory(el, list) {
         if (!el) return;
         list = list || loadHistory();
-        if (!list.length) { el.innerHTML = '<div class="lb-empty">暂无记录，来打第一局</div>'; return; }
+        if (!list.length) { var _rec = loadDaily()[todayStr()]; el.innerHTML = '<div class="lb-empty">' + (_rec ? "今日挑战最佳 " + _rec.best + " 分" : "今日挑战 · 90 秒固定布局") + " · 本地最高 " + loadBest() + " 分</div>"; return; } /* r24 空榜改今日挑战/本地最高 */
         var html = "";
         for (var i = 0; i < list.length; i++) { var dn = (typeof DIFFS !== "undefined" && DIFFS && list[i].diff && DIFFS[list[i].diff]) ? DIFFS[list[i].diff].name : ""; html += '<div class="lb-row"><span>第 ' + (i + 1) + ' 局' + (dn ? " · " + dn : "") + '</span><b>' + list[i].s + ' 分</b><span>' + list[i].d + '</span></div>'; }
         el.innerHTML = html;
@@ -2927,7 +2983,7 @@
       /* 游戏状态 */
       var G = null;
       function newGameState() {
-        return { score: 0, lives: 3, combo: 0, comboTimer: 0, time: 0,
+        return { score: 0, lives: 5, combo: 0, comboTimer: 0, time: 0,
           goldTimer: 0.2, meteorTimer: 1.0, piTimer: 7, infTimer: 15,
           magnetTimer: 12, dblTimer: 19, lifeTimer: 26,
           waveCd: 0, shield: 0, inv: 0, sceneAt: 0, nextSceneScore: 500,
@@ -2935,7 +2991,7 @@
           collected: 0, maxCombo: 0, lastMult: 1,
           nextBossAt: 1200, bossCount: 0, bossKills: 0, rainT: 0,
           evoLevel: 0, feverCount: 0, runAch: [], score1: 0, score2: 0, collected2: 0,
-          freeze: 0, skillCd: 0, freezeUses: 0, auroraCollected: 0, startLives: 3, scoreMul: 1.5 };
+          freeze: 0, skillCd: 0, freezeUses: 0, auroraCollected: 0, startLives: 5, scoreMul: 1 };
       }
       function comboMult() { return G ? Math.min(5, 1 + Math.floor(G.combo / 5)) : 1; }
 
@@ -3035,10 +3091,11 @@
         if (hudChalWrapEl) { hudChalWrapEl.hidden = !isDaily; if (isDaily && hudChalTimeEl) hudChalTimeEl.textContent = Math.max(0, Math.ceil(dailyTimeLeft)) + "s"; }
         hudComboEl.textContent = "×" + comboMult() + (G.combo > 0 ? " · " + G.combo + " 连击" : "");
         hudComboFillEl.style.transform = "scaleX(" + (G.combo > 0 ? Math.max(0, G.comboTimer / 3) : 0) + ")";
-        var totalHearts = Math.max(G.startLives || 3, G.lives);
+        var totalHearts = Math.max(G.startLives || 5, G.lives, 0); /* r24：结算时心数归零显示 */
         var hearts = "";
         for (var i = 0; i < totalHearts; i++) hearts += i < G.lives ? "♥" : '<span class="lost">♥</span>';
         if (hudLivesEl._h !== hearts) { hudLivesEl.innerHTML = hearts; hudLivesEl._h = hearts; }
+        hudLivesEl.setAttribute("aria-label", "剩余生命 " + Math.max(0, G.lives) + " 条");
         var evoFillEl = document.getElementById("evoFill"), evoLabelEl = document.getElementById("evoLabel");
         if (evoFillEl && evoLabelEl) {
           var thNow = evoThresh(), prevTh = G.evoLevel > 0 ? thNow[G.evoLevel - 1] : 0;
@@ -3584,6 +3641,7 @@
         startOverlay.hidden = true;
         overOverlay.hidden = true;
         hudEl.hidden = false;
+        if (hudLivesEl) hudLivesEl.hidden = false; /* r24：新局恢复心数显示 */
         hudSceneEl.textContent = SHAPES[targetIdx].name;
         keepAwake(true);
         syncHud();
@@ -3611,6 +3669,7 @@
       }
       function gameOver() {
         gameState = "over";
+        if (hudLivesEl) hudLivesEl.hidden = true; /* r24：死亡/超时结算顶栏不再显示剩余心 */
         hidePlayerMarker();
         keepAwake(false);
         sfxOver();
@@ -4203,7 +4262,8 @@
         if (!rows.length) {
           var empty = document.createElement("div");
           empty.className = "lb-empty";
-          empty.textContent = "全球榜还空着，来抢第一个名次";
+          var _drec = loadDaily()[todayStr()];
+          empty.textContent = (_drec ? "今日挑战最佳 " + _drec.best + " 分" : "今日挑战 · 90 秒固定布局") + " · 本地最高 " + loadBest() + " 分 · 打一局上榜"; /* r24 */
           globalListEl.appendChild(empty);
           return;
         }
@@ -4546,7 +4606,8 @@
 
       /* ===== 第10轮：带 ?d=YYYYMMDD 打开时，直接以该日期种子进入每日挑战 ===== */
       if (urlDaily) { enterGame(); startGame("daily"); }
-      else { enterGame(); } /* 锐评修复：首屏直接进游戏菜单，观赏模式降级为菜单小按钮 */
+      else { enterGame(); }
+      if (window.__bootDone) window.__bootDone(); /* r24：首屏可点后淡出骨架 */ /* 锐评修复：首屏直接进游戏菜单，观赏模式降级为菜单小按钮 */
     })();
     </script>
   </body>
