@@ -5,9 +5,9 @@
     <link rel="preload" as="script" href="three.min.js?v=158" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="驾驶一颗青蓝星星穿梭星尘跑道：收集星尘、释放冲击波、迎战巨型陨石 Boss，支持双人同屏与每日挑战的休闲网页游戏。" />
+    <meta name="description" content="驾驶一颗青蓝星星穿梭星尘世界：收集星尘、释放冲击波、迎战巨型陨石 Boss，支持双人同屏与每日挑战的休闲网页游戏。" />
     <meta property="og:title" content="星尘大冒险" />
-    <meta property="og:description" content="驾驶一颗青蓝星星穿梭星尘跑道：收集星尘、释放冲击波、迎战巨型陨石 Boss，支持双人同屏与每日挑战的休闲网页游戏。" />
+    <meta property="og:description" content="驾驶一颗青蓝星星穿梭星尘世界：收集星尘、释放冲击波、迎战巨型陨石 Boss，支持双人同屏与每日挑战的休闲网页游戏。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://guofanchen.cv/" />
     <meta property="og:image" content="https://guofanchen.cv/og.png" />
@@ -15,7 +15,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="星尘大冒险" />
-    <meta name="twitter:description" content="驾驶一颗青蓝星星穿梭星尘跑道：收集星尘、释放冲击波、迎战巨型陨石 Boss，支持双人同屏与每日挑战的休闲网页游戏。" />
+    <meta name="twitter:description" content="驾驶一颗青蓝星星穿梭星尘世界：收集星尘、释放冲击波、迎战巨型陨石 Boss，支持双人同屏与每日挑战的休闲网页游戏。" />
     <meta name="twitter:image" content="https://guofanchen.cv/og.png" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 62 37 97 37 68 58 79 93 50 71 21 93 32 58 3 37 38 37Z' fill='%23ffd166'/%3E%3C/svg%3E" />
     <link rel="manifest" href="/manifest.json" />
@@ -601,6 +601,18 @@
         animation: popUp 0.95s cubic-bezier(0.22, 0.8, 0.3, 1) forwards;
       }
       .pop.big { font-size: 21px; color: #9fe8ff; }
+      /* r23：收集得分大字（真实得分飘字，不改数值） */
+      .pop.score-big { font-size: clamp(30px, 7vw, 40px); font-weight: 800; color: #ffd166; letter-spacing: 0.02em; text-shadow: 0 2px 0 rgba(60,32,0,0.9), 0 0 22px rgba(255,170,40,0.85), 0 4px 18px rgba(0,0,0,0.75); animation: scorePop 0.95s cubic-bezier(0.22, 0.8, 0.3, 1) forwards; }
+      @keyframes scorePop { 0% { opacity: 0; transform: translate(-50%,-50%) scale(0.65); margin-top: 8px; } 20% { opacity: 1; transform: translate(-50%,-50%) scale(1.18); } 38% { transform: translate(-50%,-50%) scale(1); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(1.02); margin-top: -64px; } }
+      /* r23：主角「你」标记（头顶小字+下箭头，纯指示不挡判定/点击） */
+      #playerMarker { position: fixed; left: 0; top: 0; z-index: 10; pointer-events: none; display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -100%); filter: drop-shadow(0 3px 10px rgba(0,0,0,0.65)); }
+      #playerMarker[hidden] { display: none; }
+      #playerMarker span { background: rgba(3,18,32,0.86); border: 1.5px solid #7dd7ff; color: #fff; font-size: 13px; font-weight: 800; line-height: 1; letter-spacing: 0.14em; text-indent: 0.14em; padding: 5px 10px 4px; border-radius: 999px; }
+      #playerMarker i { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid #7dd7ff; margin-top: -1px; }
+      /* r23：第一局藏术语说明（首次出现时再由一句话提示/对应 UI 揭示） */
+      body.first-run .term-hide, body.first-run .term-li { display: none !important; }
+      body.first-run:not(.term-evo-shown) .hud-evo { display: none !important; }
+      body.first-run:not(.term-timestop-shown) #skillBtn { display: none !important; }
       @keyframes popUp {
         0% { opacity: 0; margin-top: 6px; }
         18% { opacity: 1; }
@@ -810,7 +822,7 @@
 
     <header class="masthead">
       <h1>星尘大冒险</h1>
-      <p class="tagline"><span class="dot">●</span>收集星尘 · 躲陨石 · 战 Boss</p>
+      <p class="tagline term-hide"><span class="dot">●</span>收集星尘 · 躲陨石 · 战 Boss</p>
     </header>
 
     <div class="meta" aria-hidden="true">
@@ -877,6 +889,7 @@
 
     <div id="achToasts" aria-hidden="true"></div>
     <div id="popups" aria-hidden="true"></div>
+    <div id="playerMarker" hidden aria-hidden="true"><span>你</span><i></i></div>
     <div id="dmgFlash" aria-hidden="true"></div>
     <div id="feverWarm" aria-hidden="true"></div>
     <div id="bossWarn" hidden>⚠ 巨型陨石接近中 · BOSS 警告 ⚠</div>
@@ -913,23 +926,23 @@
           <li>移动鼠标 / 拖动手指，控制星星移动</li>
           <li>收集 <span class="gold">金色星尘</span> 得分，连续收集触发连击倍率</li>
           <li>躲开 <span class="red">红色陨石</span>，撞上扣 1 条命，一共 3 条</li>
-          <li><span class="pi">π</span> 是高分星尘，<span class="inf">∞</span> 给你 8 秒护盾</li>
-          <li><span class="gold">◎ 磁铁</span> 8 秒自动吸附周围星尘，<span class="pi">×2</span> 10 秒分数翻倍</li>
-          <li><span class="red">♥ 生命星尘</span> 很稀有，吃到 +1 条命（最多 5 条）</li>
+          <li class="term-li"><span class="pi">π</span> 是高分星尘，<span class="inf">∞</span> 给你 8 秒护盾</li>
+          <li class="term-li"><span class="gold">◎ 磁铁</span> 8 秒自动吸附周围星尘，<span class="pi">×2</span> 10 秒分数翻倍</li>
+          <li class="term-li"><span class="red">♥ 生命星尘</span> 很稀有，吃到 +1 条命（最多 5 条）</li>
           <li>点击 / 按空格释放冲击波，清掉周围陨石（冷却 5 秒）</li>
-          <li>累计 600 分进入 15 秒「狂热阶段」：星尘翻倍刷新（之后每 1000 分再触发）</li>
-          <li>累计 1200 分出现 <span class="red">巨型陨石 Boss</span>（之后每 2000 分再出现）：用冲击波或收集 <span class="pi">π</span> 打它，打爆 +500 分并降下星尘雨</li>
-          <li>累计收集 30 / 80 / 150 颗星尘，星星会<span class="gold">进化</span>：更大、尾迹更长、收集范围更广（第一局 15 颗即可首次进化）</li>
-          <li>小目标奖励：收集 10 颗触发 10 秒尾迹升级；首次打出 5 连击刷新一个技能冷却</li>
+          <li class="term-li">累计 600 分进入 15 秒「狂热阶段」：星尘翻倍刷新（之后每 1000 分再触发）</li>
+          <li class="term-li">累计 1200 分出现 <span class="red">巨型陨石 Boss</span>（之后每 2000 分再出现）：用冲击波或收集 <span class="pi">π</span> 打它，打爆 +500 分并降下星尘雨</li>
+          <li class="term-li">累计收集 30 / 80 / 150 颗星尘，星星会<span class="gold">进化</span>：更大、尾迹更长、收集范围更广（第一局 15 颗即可首次进化）</li>
+          <li class="term-li">小目标奖励：收集 10 颗触发 10 秒尾迹升级；首次打出 5 连击刷新一个技能冷却</li>
           <li>每 30 秒或每 500 分，星空切换一个形态；Esc 可暂停</li>
-          <li><span class="pi">时停技能</span>：按 E / 双击屏幕 / 点 HUD「时停」，冻结全部陨石 3 秒（冷却 20 秒），与冲击波分开计时</li>
-          <li>60 秒后出现新敌人：<span class="inf">紫色追踪陨石</span>会拐弯追你；<span class="red">大块分裂陨石</span>被冲击波打碎后裂成 3 颗小陨石</li>
+          <li class="term-li"><span class="pi">时停技能</span>：按 E / 双击屏幕 / 点 HUD「时停」，冻结全部陨石 3 秒（冷却 20 秒），与冲击波分开计时</li>
+          <li class="term-li">60 秒后出现新敌人：<span class="inf">紫色追踪陨石</span>会拐弯追你；<span class="red">大块分裂陨石</span>被冲击波打碎后裂成 3 颗小陨石</li>
           <li>难度在下方选：简单 5 命 · 分数 ×1 / 普通 3 命 · 分数 ×1.5 / 地狱 2 命 · 分数 ×2</li>
-          <li>Boss 血量过半会<span class="red">狂暴</span>：加速扑向你、不断召唤小陨石，血条变紫红就是信号</li>
-          <li>连击冲到 10 / 20 / 30 会有全屏光晕庆祝；观赏模式可开「AI 演示」看星星自己玩</li>
+          <li class="term-li">Boss 血量过半会<span class="red">狂暴</span>：加速扑向你、不断召唤小陨石，血条变紫红就是信号</li>
+          <li class="term-li">连击冲到 10 / 20 / 30 会有全屏光晕庆祝；观赏模式可开「AI 演示」看星星自己玩</li>
           <li>双人触屏：第一根手指拖 P1、第二根手指拖 P2，各自相对位移，星星不会被手指盖住</li>
-          <li>收集音效走<span class="gold">五声音阶</span>：连击越高音越高，断连击后回落重来</li>
-          <li>解锁任意 8 个成就（共 12 个）解锁<span class="pi">极光皮肤</span>（绿紫流动拖尾）；开始界面可导出 / 导入存档码，观赏模式有「形态图鉴」可点选预览全部场景</li>
+          <li class="term-li">收集音效走<span class="gold">五声音阶</span>：连击越高音越高，断连击后回落重来</li>
+          <li class="term-li">解锁任意 8 个成就（共 12 个）解锁<span class="pi">极光皮肤</span>（绿紫流动拖尾）；开始界面可导出 / 导入存档码，观赏模式有「形态图鉴」可点选预览全部场景</li>
         </ul>
         <p class="panel-sub" id="duoHint" style="margin-top:8px;font-size:12px">双人时 P2 用 WASD / 方向键或第二根手指拖动青色星（第一根手指控制 P1），生命共享</p>
         </div>
@@ -954,7 +967,7 @@
           <div class="mini-sec-t">最近 5 局</div>
           <div class="lb-list" id="lbStart"></div>
         </div>
-        <div class="mini-sec">
+        <div class="mini-sec term-hide">
           <div class="mini-sec-t">成就</div>
           <div class="ach-list" id="achListStart"></div>
         </div>
@@ -1345,7 +1358,7 @@
 
       var SHAPES = [
         { name: "银河旋臂", line: "星尘成河，每一步都踏着光走", make: shapeGalaxy },
-        { name: "星尘跑道", line: "一圈 400 米，脚步是最诚实的计数", make: shapeTrack },
+        { name: "星尘大冒险", line: "一圈 400 米，脚步是最诚实的计数", make: shapeTrack },
         { name: "圆周率 π", line: "3.1415926535… 无尽，而我不停", make: function () { return shapeGlyph("π", [0.42, 0.78, 1.0], [0.62, 0.6, 1.0]); } },
         { name: "无穷 ∞", line: "没有终点，只有下一圈", make: function () { return shapeGlyph("∞", [0.68, 0.55, 1.0], [0.95, 0.6, 0.95]); } },
         { name: "积分 ∫", line: "把每一公里，积分成远方", make: function () { return shapeGlyph("∫", [0.4, 0.98, 0.85], [0.5, 0.8, 1.0]); } },
@@ -1387,7 +1400,8 @@
         uPR: { value: PR },
         uMouse: { value: new THREE.Vector3(0, 0, 999) },
         uMouseOn: { value: 0 },
-        uBurst: { value: new THREE.Vector4(0, 0, 0, -10) }
+        uBurst: { value: new THREE.Vector4(0, 0, 0, -10) },
+        uBgDim: { value: 1 }
       };
 
       var mat = new THREE.ShaderMaterial({
@@ -1408,6 +1422,7 @@
           "uniform vec3 uMouse;",
           "uniform float uMouseOn;",
           "uniform vec4 uBurst;",
+          "uniform float uBgDim;",
           "varying vec3 vColor;",
           "varying float vTw;",
           "void main() {",
@@ -1431,7 +1446,7 @@
           "  vpos += aRandDir * (1.0 - ie) * 0.35;",
           "  pos = mix(vpos, pos, ie);",
           "  vec3 warm = vec3(1.0, 0.78, 0.5) * (1.7 - aIntro.x * 0.28);",
-          "  vColor = mix(warm, vColor, ie);",
+          "  vColor = mix(warm, vColor, ie) * uBgDim;",
           "  vColor *= 1.16 + swell * 0.5;",
           "  vec3 toM = uMouse - pos;",
           "  float md = length(toM);",
@@ -1448,7 +1463,7 @@
           "  vTw = 0.72 + 0.28 * sin(uTime * (0.8 + aPhase * 0.35) + aPhase * 6.0);",
           "  vTw *= 1.0 + swell * 0.7;",
           "  vec4 mv = modelViewMatrix * vec4(pos, 1.0);",
-          "  gl_PointSize = aScale * uPR * (150.0 / -mv.z) * (1.0 + swell * 0.45) * (0.55 + 0.45 * ie);",
+          "  gl_PointSize = aScale * uPR * (150.0 / -mv.z) * (1.0 + swell * 0.45) * (0.55 + 0.45 * ie) * (0.72 + 0.28 * uBgDim);",
           "  gl_Position = projectionMatrix * mv;",
           "}"
         ].join("\n"),
@@ -1655,7 +1670,7 @@
 
       /* ================= 动态星云（流动的蓝紫橙云气） ================= */
       var nebulaMat = new THREE.ShaderMaterial({
-        uniforms: { uTime: { value: 0 } },
+        uniforms: { uTime: { value: 0 }, uDim: { value: 1 } },
         vertexShader: [
           "varying vec2 vP;",
           "void main() {",
@@ -1665,6 +1680,7 @@
         ].join("\n"),
         fragmentShader: [
           "uniform float uTime;",
+          "uniform float uDim;",
           "varying vec2 vP;",
           "float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }",
           "float noise(vec2 p) {",
@@ -1692,7 +1708,7 @@
           "  col += vec3(0.14, 0.34, 0.80) * pow(n, 3.0) * 0.55;",
           "  float edge = smoothstep(170.0, 60.0, abs(vP.x)) * smoothstep(110.0, 40.0, abs(vP.y));",
           "  col = mix(vec3(0.008, 0.01, 0.03), col, edge);",
-          "  gl_FragColor = vec4(col, 1.0);",
+          "  gl_FragColor = vec4(col * uDim, 1.0);",
           "}"
         ].join("\n"),
         depthWrite: false
@@ -1704,7 +1720,7 @@
 
       /* ================= 极光背景（绿色光带飘动，仅极光形态时淡入） ================= */
       var auroraMat = new THREE.ShaderMaterial({
-        uniforms: { uTime: { value: 0 }, uOpacity: { value: 0 } },
+        uniforms: { uTime: { value: 0 }, uOpacity: { value: 0 }, uDim: { value: 1 } },
         vertexShader: [
           "varying vec2 vP;",
           "void main() {",
@@ -1715,6 +1731,7 @@
         fragmentShader: [
           "uniform float uTime;",
           "uniform float uOpacity;",
+          "uniform float uDim;",
           "varying vec2 vP;",
           "void main() {",
           "  float x = vP.x * 0.045;",
@@ -1727,7 +1744,7 @@
           "  vec3 col = mix(vec3(0.10, 0.85, 0.42), vec3(0.30, 0.95, 0.65), clamp(a, 0.0, 1.0));",
           "  col = mix(col, vec3(0.45, 0.55, 1.0), smoothstep(26.0, 60.0, yy) * 0.55);",
           "  float edge = smoothstep(170.0, 70.0, abs(vP.x));",
-          "  gl_FragColor = vec4(col, a * uOpacity * edge);",
+          "  gl_FragColor = vec4(col, a * uOpacity * uDim * edge);",
           "}"
         ].join("\n"),
         transparent: true,
@@ -2199,6 +2216,22 @@
       var overOverlay = document.getElementById("overOverlay");
       var popupsEl = document.getElementById("popups");
       var dmgFlashEl = document.getElementById("dmgFlash");
+      /* r23：主角「你」标记跟随（投影到屏幕、置于星星头顶上方，不参与判定） */
+      var playerMarkerEl = document.getElementById("playerMarker");
+      var _markerV = null;
+      function syncPlayerMarker(scale) {
+        if (!playerMarkerEl) return;
+        if (gameState !== "playing" || typeof gameGroup === "undefined" || !gameGroup.visible) { playerMarkerEl.hidden = true; return; }
+        if (!_markerV) _markerV = new THREE.Vector3();
+        _markerV.copy(playerPos).project(camera);
+        var mx = (_markerV.x * 0.5 + 0.5) * window.innerWidth;
+        var my = (-_markerV.y * 0.5 + 0.5) * window.innerHeight;
+        var off = (window.innerWidth < 720 ? 44 : 52) * (scale || 1);
+        playerMarkerEl.style.left = Math.max(30, Math.min(window.innerWidth - 30, mx)) + "px";
+        playerMarkerEl.style.top = Math.max(56, my - off) + "px";
+        playerMarkerEl.hidden = false;
+      }
+      function hidePlayerMarker() { if (playerMarkerEl) playerMarkerEl.hidden = true; }
 
       /* ===== 第10轮：最高分按难度分键（旧 xingchen-adventure-best 迁移到普通难度） ===== */
       function validDiffKey(k) { return (k === "easy" || k === "normal" || k === "hell") ? k : "normal"; }
@@ -2256,7 +2289,7 @@
       var curSkin = skinById(loadSkinId());
       try { if (typeof achUnlocked !== 'undefined' && achUnlocked && achUnlocked.length < curSkin.need) curSkin = SKINS[0]; } catch(e) {}
       function renderSkins(){var el=document.getElementById("skinGrid");if(!el)return;var html="";for(var i=0;i<SKINS.length;i++){var sk=SKINS[i];var locked=(typeof achUnlocked==='undefined'||!achUnlocked)?sk.need>0:achUnlocked.length<sk.need;var dotStyle=sk.dot.indexOf("linear")===0?("background:"+sk.dot):("background:"+sk.dot);html+='<button type="button" class="skin-item'+(curSkin.id===sk.id?" sel":"")+(locked?" locked":"")+'" data-skin="'+sk.id+'"><span class="skin-dot" style="'+dotStyle+'"></span>'+sk.name+(locked?(" · 需 "+sk.need+" 成就"):"")+'</button>';}el.innerHTML=html;var btns=el.querySelectorAll("[data-skin]");for(var j=0;j<btns.length;j++){btns[j].addEventListener("click",function(){var id=this.getAttribute("data-skin");var sk=skinById(id);if(((typeof achUnlocked==='undefined'||!achUnlocked)?0:achUnlocked.length)<sk.need){popup("皮肤未解锁：需要 "+sk.need+" 个成就",new THREE.Vector3(0,2,0),false);return;}curSkin=sk;saveSkinId(id);applySkin();renderSkins();});}}
-      function applySkin(){if(!playerGlow)return;playerGlow.material.color.setHex(curSkin.glow);} /* 皮肤只改光晕/拖尾；星核恒为青蓝 + 白环，保证玩家辨识度 */
+      function applySkin(){if(!playerGlow)return;playerGlow.material.color.setHex(curSkin.glow);} /* 皮肤只改光晕/拖尾；星核恒为青蓝 + 深色描边/白环/呼吸光圈，保证玩家辨识度 */
       function refreshDailyInfo(){var el=document.getElementById("dailyInfo");if(el){var rec=loadDaily()[todayStr()];el.textContent=rec?("今日挑战最佳 "+rec.best+" 分 · 已玩 "+(rec.plays||0)+" 次 · 布局按日期固定"):"今日挑战：暂无成绩 · 90 秒固定布局";}var lk=document.getElementById("dailyLink");if(lk){lk.textContent="guofanchen.cv/daily/…";lk.title=dailyLinkUrl();}}
 
       /* ===== 第5轮状态：难度 / 震动反馈 ===== */
@@ -2622,13 +2655,16 @@
       scene.add(gameGroup);
       var playerGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex, color: 0xffc46b, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending }));
       playerGlow.scale.set(3.4, 3.4, 1);
+      playerGlow.renderOrder = 18;
       var playerCore = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex, color: 0x59d8ff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
       playerCore.scale.set(1.5, 1.5, 1);
+      playerCore.renderOrder = 24;
       var shieldMesh = new THREE.Mesh(
         new THREE.RingGeometry(1.5, 1.66, 56),
         new THREE.MeshBasicMaterial({ color: new THREE.Color(0.55, 1.6, 1.9), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })
       );
       shieldMesh.frustumCulled = false;
+      shieldMesh.renderOrder = 25;
       gameGroup.add(playerGlow);
       gameGroup.add(playerCore);
       gameGroup.add(shieldMesh);
@@ -2636,18 +2672,43 @@
       var playerPos = new THREE.Vector3(0, 0, 0);
       var player2Glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex, color: 0x6fd3ff, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending }));
       player2Glow.scale.set(3.4, 3.4, 1);
+      player2Glow.renderOrder = 18;
       var player2Core = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex, color: 0xeaf9ff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
       player2Core.scale.set(1.5, 1.5, 1);
+      player2Core.renderOrder = 24;
       gameGroup.add(player2Glow); gameGroup.add(player2Core);
       player2Glow.visible = false; player2Core.visible = false;
-      /* 玩家专属白色描边环：与星尘的发光团块拉开辨识度 */
+      /* 玩家专属描边组（r22）：暗衬圆盘切开亮色粒子背景 + 深色描边环 + 白环 + 青色呼吸光圈。
+         辉光/星核尺寸与判定半径不变；外圈最外 1.41，仍在辉光(半径1.7)与收集半径(1.65)之内。
+         全部普通混合（非加色），亮背景靠深色边、暗背景靠白环/光圈，一眼定位。 */
       function makePlayerRing() {
-        var m = new THREE.Mesh(
-          new THREE.RingGeometry(0.9, 1.12, 48),
-          new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide })
-        );
-        m.frustumCulled = false;
-        return m;
+        var grp = new THREE.Group();
+        function layer(geo, color, opacity, order) {
+          var m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: color, transparent: true, opacity: opacity, depthWrite: false, side: THREE.DoubleSide }));
+          m.frustumCulled = false;
+          m.renderOrder = order;
+          grp.add(m);
+          return m;
+        }
+        grp.userData.shade = layer(new THREE.RingGeometry(0, 0.88, 48), 0x04101e, 0.55, 19); /* 线上 three 为裁剪包无 CircleGeometry，内径0的环即圆盘 */
+        grp.userData.dark = layer(new THREE.RingGeometry(0.86, 1.2, 64), 0x030b16, 0.92, 20);
+        grp.userData.white = layer(new THREE.RingGeometry(0.95, 1.11, 64), 0xffffff, 0.98, 21);
+        grp.userData.haloShade = layer(new THREE.RingGeometry(1.27, 1.41, 64), 0x030b16, 0.5, 19);
+        grp.userData.halo = layer(new THREE.RingGeometry(1.29, 1.4, 64), 0x2fd4ff, 0.75, 22);
+        return grp;
+      }
+      /* 描边组每帧同步：无敌闪烁 blink 同步各层；光圈独立呼吸（缩放+透明度），与背景粒子拉开动态差异 */
+      function syncPlayerRing(ring, blink, t, phase) {
+        var u = ring.userData;
+        u.shade.material.opacity = 0.55 * blink;
+        u.dark.material.opacity = 0.92 * blink;
+        u.white.material.opacity = 0.98 * blink;
+        var br = 0.5 + 0.5 * Math.sin(t * 2.6 + phase);
+        u.halo.material.opacity = (0.55 + 0.4 * br) * blink;
+        u.haloShade.material.opacity = 0.5 * blink;
+        var hs = 1 + (br - 0.5) * 0.09;
+        u.halo.scale.set(hs, hs, 1);
+        u.haloShade.scale.set(hs, hs, 1);
       }
       var playerRing = makePlayerRing();
       gameGroup.add(playerRing);
@@ -2828,7 +2889,7 @@
         bossGroup.visible = true;
         syncBossBar();
         var bw = document.getElementById("bossWarn"); if (bw) { bw.hidden = false; setTimeout(function(){ bw.hidden = true; }, 2600); }
-        sfxBossWarn();
+        document.body.classList.add("term-boss-shown"); sfxBossWarn();
         popup("巨型陨石 Boss 出现！", new THREE.Vector3(0, b.hh * 0.55, 0), true); tipOnce("boss", "Boss：用冲击波或吃 π 打它");
         flashV = Math.min(0.5, flashV + 0.2);
       }
@@ -2883,6 +2944,7 @@
       /* 首局成长加速：第一局首次进化门槛降到 15 颗，让新玩家尽早体验变强 */
       var totalPlays = 0;
       try { totalPlays = Number(window.localStorage.getItem("xingchen-plays") || 0) || 0; } catch (e) {}
+      if (totalPlays === 0) document.body.classList.add("first-run"); /* r23：首局藏术语 */
       function evoThresh() { return totalPlays <= 1 ? [15, 80, 150] : EVO_THRESH; }
       var EVO_TRAILS = [
         GOLD_COLORS,
@@ -2900,7 +2962,7 @@
         sfxEvolve();
         flashV = Math.min(0.65, flashV + 0.4);
         burstAt(playerPos, 55, 2, 8.5, 1.1, 2.2, FIREWORK_COLORS);
-        popup("星星进化！Lv." + (lv + 1) + " 收集范围提升", playerPos.clone(), true); tipOnce("evo", "收集星尘会进化：更大、吸得更远");
+        document.body.classList.add("term-evo-shown"); popup("星星进化！Lv." + (lv + 1) + " 收集范围提升", playerPos.clone(), true); tipOnce("evo", "收集星尘会进化：更大、吸得更远");
         if (lv >= 3) unlockAch("evo3");
       }
 
@@ -2927,11 +2989,11 @@
         popPool.push(pd);
       }
       var _pv = null;
-      function popup(text, worldPos, big) {
+      function popup(text, worldPos, big, scoreBig) {
         if (!_pv) _pv = new THREE.Vector3();
         _pv.copy(worldPos).project(camera);
         var el = popPool[popIdx++ % popPool.length];
-        el.className = "pop" + (big ? " big" : "");
+        el.className = "pop" + (scoreBig ? " score-big" : (big ? " big" : ""));
         el.textContent = text;
         el.style.display = "";
         el.style.left = ((_pv.x * 0.5 + 0.5) * window.innerWidth) + "px";
@@ -2939,14 +3001,14 @@
         clearTimeout(el._t);
         el._t = setTimeout(function () { el.style.display = "none"; }, 1000);
       }
-      function addScore(n, atPos, useMult, collector) {
+      function addScore(n, atPos, useMult, collector, scoreBig) {
         var gain = useMult ? n * comboMult() : n;
         if (G.doubleT > 0) gain *= 2;
         gain = Math.round(gain * (G.scoreMul || 1));
         G.score += gain;
         if (collector === 2) G.score2 += gain; else G.score1 += gain;
         if (duoOn && duoScoring === "shared") { /* 共享池：G.score 为准，个人分仅作展示拆分 */ }
-        if (atPos) popup("+" + gain, atPos, gain >= 100);
+        if (atPos) popup("+" + gain, atPos, gain >= 100, !!scoreBig);
         if (G.fever <= 0 && G.score >= G.nextFeverAt) {
           G.fever = 15;
           G.nextFeverAt += 1000;
@@ -2989,7 +3051,7 @@
         var buffs = "";
         if (bossObj) buffs += '<span class="buff-chip pink">Boss 战 · 冲击波或 π 命中它</span>';
         if (G.fever > 0) buffs += '<span class="buff-chip">狂热 ' + Math.ceil(G.fever) + 's · 距下阶段 ' + Math.max(0, G.nextFeverAt - G.score) + ' 分</span>';
-        else buffs += '<span class="buff-chip">距狂热还差 ' + Math.max(0, G.nextFeverAt - G.score) + ' 分</span>';
+        else if (totalPlays > 1) buffs += '<span class="buff-chip">距狂热还差 ' + Math.max(0, G.nextFeverAt - G.score) + ' 分</span>'; /* r23：首局不提前堆「狂热」术语，触发时横幅+飘字说明 */
         if (G.shield > 0) buffs += '<span class="buff-chip violet">护盾 ' + Math.ceil(G.shield) + 's</span>';
         if (G.magnet > 0) buffs += '<span class="buff-chip">磁铁 ' + Math.ceil(G.magnet) + 's</span>';
         if (G.doubleT > 0) buffs += '<span class="buff-chip cyan">双倍分 ' + Math.ceil(G.doubleT) + 's</span>';
@@ -3017,6 +3079,7 @@
       function activateTimeStop() {
         if (gameState !== "playing" || !G || G.skillCd > 0 || G.freeze > 0) return;
         ensureAudio();
+        document.body.classList.add("term-timestop-shown");
         G.freeze = 3;
         G.skillCd = 20;
         G.freezeUses += 1;
@@ -3110,7 +3173,7 @@
         checkEvolution();
         checkAch();
         sfxCollect(G.combo);
-        addScore(10, it.s.position, true, collector || 1);
+        addScore(10, it.s.position, true, collector || 1, true);
         var fxN = (duoOn && (isCoarse || smallScreen)) ? 20 : 34;
         burstAt(it.s.position, fxN, 1, 5.5, 0.85, 1.9, GOLD_COLORS);
         burstAt(it.s.position, 10, 0.3, 2, 0.6, 1.4, TRAIL_COLORS);
@@ -3124,7 +3187,7 @@
           trackCollect();
           checkEvolution();
           sfxPower();
-          addScore(150, it.g.position, false, collector || 1);
+          addScore(150, it.g.position, false, collector || 1, true);
           popup("π 高分！", it.g.position, true);
           if (bossObj) damageBoss(1);
         } else if (it.kind === "magnet") {
@@ -3239,7 +3302,8 @@
         playerGlow.material.opacity = 0.95 * blink;
         playerCore.material.opacity = blink;
         playerRing.scale.set(pulse * evoScale, pulse * evoScale, 1);
-        playerRing.material.opacity = 0.9 * blink;
+        syncPlayerRing(playerRing, blink, t, 0);
+        syncPlayerMarker(evoScale);
         shieldMesh.material.opacity = G.shield > 0 ? 0.55 + Math.sin(t * 6) * 0.2 : 0;
         shieldMesh.rotation.z = t * 0.8;
         var trailPal = curSkin.id === "aurora" ? auroraTrailPalette(t) : (curSkin.trail || EVO_TRAILS[G.evoLevel]);
@@ -3270,7 +3334,7 @@
           player2Glow.scale.set(3.4 * pulse2 * evoScale, 3.4 * pulse2 * evoScale, 1);
           player2Core.scale.set(1.5 * pulse2 * evoScale, 1.5 * pulse2 * evoScale, 1);
           player2Glow.material.opacity = 0.95 * blink; player2Core.material.opacity = blink;
-          player2Ring.scale.set(pulse2 * evoScale, pulse2 * evoScale, 1); player2Ring.material.opacity = 0.9 * blink;
+          player2Ring.scale.set(pulse2 * evoScale, pulse2 * evoScale, 1); syncPlayerRing(player2Ring, blink, t, 1.5);
           burstAt(player2Pos, (duoOn && (isCoarse || smallScreen)) ? 2 : 4, 0.1, 0.6, 0.55, 1.5, [[0.45,0.85,1],[0.8,0.95,1]]);
         }
         /* 每日挑战倒计时 */
@@ -3495,6 +3559,7 @@
         G = newGameState();
         totalPlays += 1;
         try { window.localStorage.setItem("xingchen-plays", String(totalPlays)); } catch (e) {}
+        document.body.classList.toggle("first-run", totalPlays <= 1); /* r23 */
         G.trailBoost = 0; G.star10Rewarded = false; G.combo5Rewarded = false;
         var dfNow = DIFFS[curDiffKey];
         G.lives = dfNow.lives;
@@ -3522,7 +3587,8 @@
         hudSceneEl.textContent = SHAPES[targetIdx].name;
         keepAwake(true);
         syncHud();
-        setTimeout(function () { if (gameState === "playing") tipOnce("timestop", "按 E / 双击：时停冻结陨石 3 秒"); }, 6000);
+        syncPlayerMarker(1);
+        setTimeout(function () { if (gameState === "playing") { document.body.classList.add("term-timestop-shown"); tipOnce("timestop", "时停：按 E / 双击，冻结陨石 3 秒"); } }, 6000);
       }
       function celebrateStarRain() {
         var box = document.getElementById("starRain");
@@ -3545,6 +3611,7 @@
       }
       function gameOver() {
         gameState = "over";
+        hidePlayerMarker();
         keepAwake(false);
         sfxOver();
         burstAt(playerPos, 90, 2, 9, 1.4, 2.3, BURST_COLORS);
@@ -3584,10 +3651,13 @@
         focusFirstDialog(overOverlay);
         syncHud();
       }
-      /* 游戏模式降噪：背景装饰压暗约 30%，玩家/危险物/拾取物优先 */
+      /* r23 游戏模式降亮：背景粒子（螺旋/形态）压到 22% 且粒径略收，星云底 55%，前景尾迹保留 85%，主角描边光环更突出 */
       function applyGameDim(on) {
-        var f = on ? 0.68 : 1; /* 背景压暗约三成，亮色形态不抢前景 */
-        trailUniforms.uDim.value = f;
+        var f = on ? 0.22 : 1;
+        uniforms.uBgDim.value = f;
+        nebulaMat.uniforms.uDim.value = on ? 0.55 : 1;
+        auroraMat.uniforms.uDim.value = f;
+        trailUniforms.uDim.value = on ? 0.85 : 1;
         starsFar.material.opacity = 0.85 * f;
         starsNear.material.opacity = 0.6 * f;
         for (var ni = 0; ni < nebulaSprites.length; ni++) nebulaSprites[ni].material.opacity = nebulaSprites[ni].userData.baseOpacity * f;
@@ -3611,6 +3681,7 @@
         focusFirstDialog(startOverlay);
       }
       function exitGame() {
+        hidePlayerMarker();
         gameMode = false;
         applyGameDim(false);
         gameState = "idle";
@@ -3627,6 +3698,7 @@
         tourReset();
       }
       function backToMenu() {
+        hidePlayerMarker();
         gameState = "idle"; clearEntities(); gameGroup.visible = false;
         pauseOverlay.hidden = true; overOverlay.hidden = true; hudEl.hidden = true;
         document.getElementById("bestStart").textContent = bestScore; renderBests(); refreshDailyInfo();
@@ -4307,7 +4379,7 @@
         var blink = aiInv > 0 ? (Math.sin(t * 26) > 0 ? 0.3 : 0.95) : 1;
         playerGlow.material.opacity = 0.95 * blink;
         playerCore.material.opacity = blink;
-        playerRing.material.opacity = 0.9 * blink;
+        syncPlayerRing(playerRing, blink, t, 0);
         aiTrailAcc += dt;
         if (aiTrailAcc > 0.05) { aiTrailAcc = 0; burstAt(aiPos, 2, 0.1, 0.6, 0.55, 1.5, curSkin.id === "aurora" ? auroraTrailPalette(t) : GOLD_COLORS); }
         var i, it;
@@ -4453,8 +4525,8 @@
         trackFade += (trackTarget - trackFade) * Math.min(1, dt * 2.4);
         if (trackFade > 0.02) {
           trackGroup.visible = true;
-          trackLineMat.opacity = trackFade * 0.9 * (gameMode ? 0.7 : 1);
-          runnerMat.opacity = trackFade * (gameMode ? 0.7 : 1);
+          trackLineMat.opacity = trackFade * 0.9 * (gameMode ? 0.22 : 1);
+          runnerMat.opacity = trackFade * (gameMode ? 0.22 : 1);
           updateRunners(dt);
           if (trackFade > 0.45 && Math.random() < 0.55) {
             var ri = Math.floor(Math.random() * RUNNERS);
