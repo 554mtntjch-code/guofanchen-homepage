@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="description" content="星尘大冒险：驾驶一颗青蓝星星收集星尘、躲开红色陨石、释放冲击波迎战巨型陨石 Boss，支持双人同屏与每日挑战的休闲网页游戏。" />
-    <meta property="og:title" content="星尘大冒险" />
+    <meta property="og:title" content="星尘大冒险 · 收集星尘躲陨石｜免费网页游戏在线玩" />
     <meta property="og:description" content="星尘大冒险：驾驶一颗青蓝星星收集星尘、躲开红色陨石、释放冲击波迎战巨型陨石 Boss，支持双人同屏与每日挑战的休闲网页游戏。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://guofanchen.cv/" />
@@ -15,14 +15,14 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="星尘大冒险" />
+    <meta name="twitter:title" content="星尘大冒险 · 收集星尘躲陨石｜免费网页游戏在线玩" />
     <meta name="twitter:description" content="星尘大冒险：驾驶一颗青蓝星星收集星尘、躲开红色陨石、释放冲击波迎战巨型陨石 Boss，支持双人同屏与每日挑战的休闲网页游戏。" />
     <meta name="twitter:image" content="https://guofanchen.cv/og.png" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 62 37 97 37 68 58 79 93 50 71 21 93 32 58 3 37 38 37Z' fill='%23ffd166'/%3E%3C/svg%3E" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#0a0d2e" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
-    <title>星尘大冒险</title>
+    <title>星尘大冒险 · 收集星尘躲陨石｜免费网页游戏在线玩</title>
     
     
     
@@ -779,7 +779,9 @@
       .more-fold > summary { cursor: pointer; color: var(--ink-faint); font-size: 12.5px; letter-spacing: .2em; padding: 8px; list-style: none; }
       .more-fold > summary::-webkit-details-marker { display: none; }
       .more-fold > summary:hover { color: #fff; }
-      .more-fold .fold-body { max-height: 38dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0 2px 6px; }
+      .more-fold .fold-body { max-height: 30dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0 2px 6px; }
+      /* r25: 更多展开时藏快速规则, 防内容溢出压住开始按钮 */
+      #startOverlay .panel:has(.more-fold[open]) .rules-quick { display: none; }
       /* 互导 */
       .cross-links { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
       .cross-links a { color: var(--ink-dim); text-decoration: none; font-size: 12px; letter-spacing: .08em;
@@ -954,7 +956,7 @@
       <div class="panel" role="dialog" aria-modal="true" aria-label="开始游戏">
         <div class="panel-head">
         <h2>星尘大冒险</h2>
-        <p class="panel-sub">开着你的星星，去收集整片星空</p>
+        <p class="panel-sub">拖动收星尘，躲开红陨石</p>
         </div>
         <div class="panel-scroll">
         <ul class="rules rules-quick">
@@ -962,7 +964,7 @@
           <li>吃 <span class="gold">金色星尘</span>，躲 <span class="red">红色陨石</span></li>
           <li>点击放冲击波清场</li>
         </ul>
-        <details class="more-fold"><summary>更多 · 难度 / 双人 / 皮肤 / 详细玩法 ▾</summary><div class="fold-body">
+        <details class="more-fold"><summary>更多 · 难度 / 成就皮肤 / 双人 / 存档 / 详细玩法 ▾</summary><div class="fold-body">
         <div class="mini-sec">
           <div class="mini-sec-t">难度选择</div>
           <div class="skin-grid" id="diffGrid"></div>
@@ -975,28 +977,10 @@
         </div>
         <div class="menu-tab-panel" id="mtab-rules">
         <ul class="rules">
-          <li>移动鼠标 / 拖动手指，控制星星移动</li>
-          <li>收集 <span class="gold">金色星尘</span> 得分，连续收集触发连击倍率</li>
-          <li>躲开 <span class="red">红色陨石</span>，撞上扣 1 条命（简单 5 条 · 普通 3 条 · 地狱 2 条，默认简单）</li>
-          <li class="term-li"><span class="pi">π</span> 是高分星尘，<span class="inf">∞</span> 给你 8 秒护盾</li>
-          <li class="term-li"><span class="gold">◎ 磁铁</span> 8 秒自动吸附周围星尘，<span class="pi">×2</span> 10 秒分数翻倍</li>
-          <li class="term-li"><span class="red">♥ 生命星尘</span> 很稀有，吃到 +1 条命（最多 5 条）</li>
-          <li>点击 / 按空格释放冲击波，清掉周围陨石（冷却 5 秒）</li>
-          <li class="term-li">累计 600 分进入 15 秒「狂热阶段」：星尘翻倍刷新（之后每 1000 分再触发）</li>
-          <li class="term-li">累计 1200 分出现 <span class="red">巨型陨石 Boss</span>（之后每 2000 分再出现）：用冲击波或收集 <span class="pi">π</span> 打它，打爆 +500 分并降下星尘雨</li>
-          <li class="term-li">累计收集 30 / 80 / 150 颗星尘，星星会<span class="gold">进化</span>：更大、尾迹更长、收集范围更广（第一局 15 颗即可首次进化）</li>
-          <li class="term-li">小目标奖励：收集 10 颗触发 10 秒尾迹升级；首次打出 5 连击刷新一个技能冷却</li>
-          <li>每 30 秒或每 500 分，星空切换一个形态；Esc 可暂停</li>
-          <li class="term-li"><span class="pi">时停技能</span>：按 E / 双击屏幕 / 点 HUD「时停」，冻结全部陨石 3 秒（冷却 20 秒），与冲击波分开计时</li>
-          <li class="term-li">60 秒后出现新敌人：<span class="inf">紫色追踪陨石</span>会拐弯追你；<span class="red">大块分裂陨石</span>被冲击波打碎后裂成 3 颗小陨石</li>
-          <li>难度在下方选：简单 5 命 · 分数 ×1 / 普通 3 命 · 分数 ×1.5 / 地狱 2 命 · 分数 ×2</li>
-          <li class="term-li">Boss 血量过半会<span class="red">狂暴</span>：加速扑向你、不断召唤小陨石，血条变紫红就是信号</li>
-          <li class="term-li">连击冲到 10 / 20 / 30 会有全屏光晕庆祝；观赏模式可开「AI 演示」看星星自己玩</li>
-          <li>双人触屏：第一根手指拖 P1、第二根手指拖 P2，各自相对位移，星星不会被手指盖住</li>
-          <li class="term-li">收集音效走<span class="gold">五声音阶</span>：连击越高音越高，断连击后回落重来</li>
-          <li class="term-li">解锁任意 8 个成就（共 12 个）解锁<span class="pi">极光皮肤</span>（绿紫流动拖尾）；开始界面可导出 / 导入存档码，观赏模式有「形态图鉴」可点选预览全部场景</li>
+          <li>拖动星星吃 <span class="gold">金色星尘</span>，连吃涨连击倍率；躲开 <span class="red">红色陨石</span></li>
+          <li>点击 / 空格放冲击波清陨石（冷却 5 秒）；按 E 或点「时停」按钮冻结陨石 3 秒（冷却 20 秒）</li>
+          <li>道具、Boss、进化第一次遇到会弹一句提示；Esc 暂停</li>
         </ul>
-        <p class="panel-sub" id="duoHint" style="margin-top:8px;font-size:12px">双人时 P2 用 WASD / 方向键或第二根手指拖动青色星（第一根手指控制 P1），生命共享</p>
         </div>
         <div class="menu-tab-panel" id="mtab-more" hidden>
         <div class="mode-row">
@@ -1005,7 +989,9 @@
           <button type="button" class="ghost-btn" id="vibToggle" aria-pressed="true">震动反馈：开</button>
           <button type="button" class="ghost-btn" id="powerToggle" aria-pressed="false">省电模式：关</button>
           <button type="button" class="ghost-btn" id="fsToggle">全屏模式</button>
+          <button type="button" class="ghost-btn" id="saveBtn">存档 · 导出 / 导入</button>
         </div>
+        <p class="panel-sub" id="duoHint" style="margin-top:8px;font-size:12px">双人时 P2 用 WASD / 方向键或第二根手指拖动青色星（第一根手指控制 P1），生命共享</p>
         <p class="panel-sub" style="margin-top:8px;font-size:12px">省电模式：帧率上限 30fps、粒子减半，低电量时更耐玩</p>
         </div>
         <div class="menu-tab-panel" id="mtab-ach" hidden>
@@ -1029,7 +1015,6 @@
         <div class="panel-btn-row panel-actions">
           <button type="button" class="big-btn" id="startBtn">开始冒险</button>
           <button type="button" class="ghost-btn" id="dailyBtn">今日挑战 · 90 秒</button>
-          <button type="button" class="ghost-btn" id="saveBtn">存档 · 导出 / 导入</button>
           <button type="button" class="ghost-btn" id="globalBtn">全球排行榜</button>
           <div class="best-line" id="dailyInfo">今日挑战 · 90 秒固定布局</div>
           <div class="best-line">挑战链接 <b id="dailyLink">guofanchen.cv/daily/…</b></div>
@@ -1089,6 +1074,7 @@
         <div class="panel-btn-row panel-actions">
           <button type="button" class="big-btn" id="restartBtn">再来一局</button>
           <button type="button" class="ghost-btn" id="cardBtn">生成成绩卡 · 下载 PNG</button>
+          <button type="button" class="ghost-btn" id="copyCardBtn">复制战绩文本</button>
           <button type="button" class="ghost-btn" id="backWatchBtn">返回主菜单</button>
           <nav class="cross-links" aria-label="更多小游戏"><a href="https://guofanchen.xyz/" target="_blank" rel="noopener">玩星尘合成</a><a href="https://guofanchen.xyz/ember/" target="_blank" rel="noopener">玩余烬之塔</a><a href="https://momo.cmd.page/" target="_blank" rel="noopener">玩星环防线3D</a></nav>
         </div>
@@ -2134,13 +2120,12 @@
         updatePointer(e.clientX, e.clientY);
       });
       var dragOffset = { x: 0, y: 0 };
-      var lastTapMs = 0;
       var touchDragging = false;
       canvas.addEventListener("pointerdown", function (e) {
         if (typeof ensureAudio === "function") ensureAudio();
         var isTouchLike = e.pointerType === "touch" || e.pointerType === "pen";
         if (gameMode && isTouchLike && duoOn && touchP1Id !== null && e.pointerId !== touchP1Id) {
-          /* 双人模式的第二根手指：只接管 P2，不触发冲击波 / 时停 */
+          /* 双人模式的第二根手指：只接管 P2，不触发冲击波 */
           if (touchP2Id === null) {
             touchP2Id = e.pointerId;
             updatePointer2(e.clientX, e.clientY);
@@ -2160,11 +2145,7 @@
             if (dl < 2.2) { dragOffset.y += 3.2; }
             touchDragging = true;
           }
-          if (gameState === "playing") {
-            var nowMs = performance.now();
-            if (nowMs - lastTapMs < 330) { lastTapMs = 0; activateTimeStop(); }
-            else { lastTapMs = nowMs; fireShockwave(); }
-          }
+          if (gameState === "playing") fireShockwave(); /* r25: 时停只走按钮+E, 点击只放冲击波 */
           return;
         }
         pointerToLocal();
@@ -2808,7 +2789,7 @@
         sfxEnrage();
         buzz([50, 30, 80]);
         flashV = Math.min(0.55, flashV + 0.25);
-        popup("Boss 狂暴了！小心它召唤的小陨石", bossGroup.position.clone(), true);
+        popup("Boss 狂暴了！小心它召唤的小陨石", bossGroup.position.clone(), true); tipOnce("enrage", "Boss 血条变紫红就是狂暴：加速扑你、召唤小陨石");
         burstAt(bossGroup.position, 40, 2, 8, 1, 2.2, BURST_COLORS);
         syncBossBar();
       }
@@ -2865,6 +2846,8 @@
             kind = tc < 4 ? "track" : "norm";
           } else if (rr < 0.38) kind = "split";
         }
+        if (kind === "track") tipOnce("track", "紫色陨石会拐弯追你");
+        else if (kind === "split") tipOnce("split", "大块陨石打碎会裂成小陨石");
         var x, y, vx, vy;
         if (opts.x !== undefined) {
           x = opts.x; y = opts.y; vx = opts.vx; vy = opts.vy;
@@ -2897,6 +2880,12 @@
         }
       }
       function spawnSpecial(kind) {
+        /* r25: 道具规则首次出现弹一句(详细玩法已缩到3条) */
+        if (kind === "pi") tipOnce("pi", "π 是高分星尘，吃到还能打 Boss");
+        else if (kind === "inf") tipOnce("inf", "∞ 给你 8 秒护盾");
+        else if (kind === "magnet") tipOnce("magnet", "◎ 磁铁：8 秒自动吸附星尘");
+        else if (kind === "dbl") tipOnce("dbl", "×2：10 秒分数翻倍");
+        else if (kind === "life") tipOnce("life", "♥ 生命星尘：吃到回一颗心");
         var b = viewHalf();
         var def = SPECIAL_DEF[kind] || SPECIAL_DEF.pi;
         var tex = def.tex;
@@ -3071,7 +3060,7 @@
           G.feverCount += 1;
           if (G.feverCount >= 3) unlockAch("fever3");
           sfxFever();
-          popup("狂热阶段！星尘翻倍", new THREE.Vector3(0, viewHalf().hh * 0.4, 0), true);
+          popup("狂热阶段！星尘翻倍", new THREE.Vector3(0, viewHalf().hh * 0.22, 0), true); tipOnce("fever", "狂热 15 秒：星尘刷新翻倍，之后每 1000 分再来");
           flashV = Math.min(0.5, flashV + 0.22);
         }
         checkAch();
@@ -3209,7 +3198,7 @@
           else if (atPos) popup("5 连击！技能全就绪", atPos, true);
           sfxComboUp(2);
         }
-        if (G.combo === 10 || G.combo === 20 || G.combo === 30) showComboMilestone(G.combo);
+        if (G.combo === 10 || G.combo === 20 || G.combo === 30) { showComboMilestone(G.combo); tipOnce("combo", "连击越高，分数倍率越高"); }
         var m = comboMult();
         if (m > G.lastMult) { G.lastMult = m; sfxComboUp(m); if (atPos) popup("连击 ×" + m + "！", atPos, true); }
         if (m >= 5) unlockAch("combo5");
@@ -3254,8 +3243,8 @@
           G.doubleT = 10; sfxPower();
           popup("×2 双倍分 10 秒", it.g.position, true);
         } else if (it.kind === "life") {
-          if (G.lives < 5) { G.lives += 1; popup("♥ +1 命（" + G.lives + "/5）", it.g.position, true); }
-          else { addScore(100, it.g.position, false, collector || 1); popup("命已满 +100", it.g.position, true); }
+          if (G.lives < 5) { G.lives += 1; popup("♥ 回一颗心", it.g.position, true); }
+          else { addScore(100, it.g.position, false, collector || 1); popup("心已满 +100", it.g.position, true); }
           sfxLife();
         } else {
           G.shield = 8; sfxShield();
@@ -3433,7 +3422,7 @@
           G.nextSceneScore = G.score + 500;
           goToShape((targetIdx + 1) % SHAPES.length, true);
           hudSceneEl.textContent = SHAPES[targetIdx].name;
-          popup("场景 · " + SHAPES[targetIdx].name, new THREE.Vector3(0, b.hh * 0.55, 0), true);
+          popup("场景 · " + SHAPES[targetIdx].name, new THREE.Vector3(0, b.hh * 0.55, 0), true); tipOnce("scene", "星空每 30 秒或每 500 分换一个形态");
         }
 
         /* Boss 巡航：从顶部入场后在上半屏游荡，缓慢压向玩家；接触按普通受击判定 */
@@ -3646,7 +3635,8 @@
         keepAwake(true);
         syncHud();
         syncPlayerMarker(1);
-        setTimeout(function () { if (gameState === "playing") { document.body.classList.add("term-timestop-shown"); tipOnce("timestop", "时停：按 E / 双击，冻结陨石 3 秒"); } }, 6000);
+        if (duoOn) tipOnce("duo", "双人：P2 用 WASD / 方向键或第二根手指拖动");
+        setTimeout(function () { if (gameState === "playing") { document.body.classList.add("term-timestop-shown"); tipOnce("timestop", "时停：按 E 或点「时停」按钮，冻结陨石 3 秒"); } }, 6000);
       }
       function celebrateStarRain() {
         var box = document.getElementById("starRain");
@@ -3764,8 +3754,6 @@
         startOverlay.hidden = false; focusFirstDialog(startOverlay);
       }
       modeBtn.addEventListener("click", function () { ensureAudio(); enterGame(); });
-      var saveBtnEl = document.getElementById("saveBtn"), foldBodyEl = document.querySelector(".more-fold .fold-body");
-      if (saveBtnEl && foldBodyEl) { saveBtnEl.style.marginTop = "12px"; foldBodyEl.appendChild(saveBtnEl); }
       var watchBtnEl = document.getElementById("watchBtn");
       if (watchBtnEl) watchBtnEl.addEventListener("click", function () { exitGame(); });
       document.getElementById("startBtn").addEventListener("click", startGame);
@@ -3971,9 +3959,25 @@
         }
       }
       document.getElementById("cardBtn").addEventListener("click", drawScoreCard);
+function copyResultText(text, btn) {
+  var old = btn.textContent;
+  function done(ok) { btn.textContent = ok ? "已复制战绩 ✓" : "复制失败，请重试"; setTimeout(function () { btn.textContent = old; }, 1800); }
+  function fallback() {
+    var ta = document.createElement("textarea"); ta.value = text;
+    ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select();
+    try { done(document.execCommand("copy")); } catch (e) { done(false); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+  else fallback();
+}
+document.getElementById("copyCardBtn").addEventListener("click", function () {
+        if (!lastRun) return;
+        copyResultText("【星尘大冒险】分数 " + lastRun.score + " · 难度 " + lastRun.diff + " · 最高连击 " + lastRun.maxCombo + " · 存活 " + lastRun.time + " 秒 · " + lastRun.dateStr + " · 你能超过我吗？ https://guofanchen.cv/", this);
+      });
 
       /* ===== 新手引导（3 步，可跳过，仅首次） ===== */
-      var GUIDE_STEPS = ["第 1 步 · 移动：移动鼠标或拖动手指，让你的星星动起来（双人时 P2 用 WASD / 方向键）。", "第 2 步 · 收集：碰到金色星尘得分，连击越高倍率越高；躲开红色陨石，π 和道具别错过。60 秒后还会出现会追人的紫色陨石。", "第 3 步 · 技能：点击画布或按空格放冲击波清陨石；按 E 或双击屏幕放「时停」冻结陨石 3 秒（冷却 20 秒），Boss 也怕它们。"];
+      var GUIDE_STEPS = ["第 1 步 · 移动：移动鼠标或拖动手指，让你的星星动起来（双人时 P2 用 WASD / 方向键）。", "第 2 步 · 收集：碰到金色星尘得分，连击越高倍率越高；躲开红色陨石，π 和道具别错过。60 秒后还会出现会追人的紫色陨石。", "第 3 步 · 技能：点击画布或按空格放冲击波清陨石；按 E 或点「时停」按钮放「时停」冻结陨石 3 秒（冷却 20 秒），Boss 也怕它们。"];
       var guideStep = 0;
       function showGuide(){ var o=document.getElementById("guideOverlay"); if(!o) return; guideStep=0; renderGuide(); o.hidden=false; focusFirstDialog(o); }
       function renderGuide(){ document.getElementById("guideText").textContent=GUIDE_STEPS[guideStep]; document.getElementById("guideStepLabel").textContent="第 "+(guideStep+1)+" 步 / 共 3 步"; document.getElementById("guideNextBtn").textContent = guideStep>=2 ? "开始游戏" : "下一步"; var dots=document.getElementById("guideDots").children; for(var i=0;i<dots.length;i++) dots[i].className = i===guideStep ? "on" : ""; }
